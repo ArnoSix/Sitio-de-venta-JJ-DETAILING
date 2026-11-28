@@ -45,7 +45,7 @@ Prioridad MoSCoW: **M** = Must, **S** = Should, **C** = Could. Estimación en pu
 | HU-02 | Como **cliente** quiero buscar y filtrar por categoría para encontrar rápido un producto | M | 3 | ✅ Sprint 1 |
 | HU-03 | Como **cliente** quiero agregar productos al carrito y cambiar cantidades | M | 5 | ✅ Sprint 1 |
 | HU-04 | Como **cliente** quiero que mi carrito se guarde si recargo la página | S | 2 | ✅ Sprint 1 |
-| HU-05 | Como **cliente** quiero elegir envío a domicilio o retiro y ver el costo de envío | M | 3 | ✅ Sprint 1 |
+| HU-05 | Como **cliente** quiero elegir envío a domicilio (por pagar) o retiro | M | 3 | ✅ Sprint 1 |
 | HU-06 | Como **cliente** quiero enviar mi pedido por WhatsApp con todo el detalle | M | 5 | ✅ Sprint 1 |
 | HU-07 | Como **dueño** quiero editar productos, precios y stock en un solo archivo | M | 2 | ✅ Sprint 1 |
 | HU-08 | Como **dueño** quiero mostrar ofertas y productos destacados | S | 2 | ✅ Sprint 1 |
@@ -64,9 +64,10 @@ Prioridad MoSCoW: **M** = Must, **S** = Should, **C** = Could. Estimación en pu
 - Poner la cantidad en 0 o pulsar *Quitar* lo elimina del carrito.
 
 **HU-05 — Entrega**
-- Con *Envío a domicilio* se cobra el costo configurado, salvo que el subtotal supere el monto de envío gratis.
-- Se muestra cuánto falta para el envío gratis.
-- Con *Retiro* el envío no tiene costo y no se pide dirección.
+- El sitio no muestra valores de envío: el total corresponde solo a los productos.
+- Con *Envío a domicilio* se informa que es **por pagar** y que la empresa y el valor se coordinan según la comuna; se piden dirección y comuna.
+- Con *Retiro* se indica que no tiene costo y no se pide dirección.
+- El mensaje de WhatsApp indica "Envío: por pagar" o "Retiro: sin costo".
 
 **HU-06 — Pedido por WhatsApp**
 - Nombre y teléfono son obligatorios; dirección y comuna solo con envío a domicilio.

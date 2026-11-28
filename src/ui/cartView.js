@@ -3,7 +3,7 @@
  */
 import { $, escapeHtml, productArt } from "./dom.js";
 import { formatMoney } from "../domain/money.js";
-import { getLines, subtotal, shippingCost, countItems } from "../domain/cart.js";
+import { getLines, subtotal, countItems } from "../domain/cart.js";
 
 export function mountCartView({ store, products, config, onQuantity, onRemove, onCheckout, onFinish }) {
   const drawer = $("#cart");
@@ -18,8 +18,7 @@ export function mountCartView({ store, products, config, onQuantity, onRemove, o
   $("#retiro-detalle").textContent = retiro.detalle;
   if (!domicilio.activo) form.querySelector('[value="domicilio"]').closest("label").hidden = true;
   if (!retiro.activo) form.querySelector('[value="retiro"]').closest("label").hidden = true;
-  $("#envio-info").textContent =
-    domicilio.gratisDesde > 0 ? `Envío ${money(domicilio.costo)} · gratis sobre ${money(domicilio.gratisDesde)}` : `Envío ${money(domicilio.costo)}`;
+  $("#envio-info").textContent = domicilio.detalle;
 
   const abrir = (abierto) => store.setState({ carritoAbierto: abierto });
   $("#open-cart").addEventListener("click", () => abrir(true));
@@ -101,14 +100,12 @@ export function mountCartView({ store, products, config, onQuantity, onRemove, o
       : lines.map(line).join("");
 
     const sub = subtotal(lines);
-    const envio = shippingCost(sub, s.entrega, config.entrega);
-    const falta = domicilio.gratisDesde - sub;
     totales.hidden = vacio || paso === "listo";
     totales.innerHTML = `
-      <div class="row"><span>Subtotal</span><span>${money(sub)}</span></div>
-      <div class="row"><span>Envío</span><span>${s.entrega === "retiro" ? "Retiro sin costo" : envio === 0 ? "Gratis" : money(envio)}</span></div>
-      ${s.entrega === "domicilio" && falta > 0 && domicilio.gratisDesde > 0 ? `<p class="hint">Te faltan ${money(falta)} para envío gratis.</p>` : ""}
-      <div class="row row--total"><span>Total</span><span>${money(sub + envio)}</span></div>`;
+      <div class="row row--total"><span>Total productos</span><span>${money(sub)}</span></div>
+      <p class="hint">${s.entrega === "retiro"
+        ? "Retiro sin costo. Coordinamos el punto y horario por WhatsApp."
+        : "Envío por pagar: lo pagas al recibir. Te indicamos la empresa y el valor según tu comuna."}</p>`;
 
     $("#to-checkout").disabled = vacio;
     form.querySelector("#direccion-fields").hidden = s.entrega !== "domicilio";

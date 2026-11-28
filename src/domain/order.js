@@ -2,7 +2,7 @@
  * Dominio: pedido. Valida los datos del cliente y arma el mensaje de WhatsApp.
  */
 import { formatMoney } from "./money.js";
-import { subtotal, shippingCost } from "./cart.js";
+import { subtotal } from "./cart.js";
 
 export const METODOS_ENTREGA = Object.freeze({
   domicilio: "Envío a domicilio",
@@ -22,10 +22,13 @@ export function validateCustomer(datos) {
   return { valido: Object.keys(errores).length === 0, errores };
 }
 
-export function buildOrder(lines, datos, config) {
-  const sub = subtotal(lines);
-  const envio = shippingCost(sub, datos.entrega, config.entrega);
-  return { lines, cliente: datos, subtotal: sub, envio, total: sub + envio };
+/**
+ * El total incluye solo los productos: el envío a domicilio es siempre
+ * por pagar y su valor depende de la empresa y el destino.
+ */
+export function buildOrder(lines, datos) {
+  const total = subtotal(lines);
+  return { lines, cliente: datos, total };
 }
 
 export function buildWhatsAppMessage(order, config) {
@@ -39,9 +42,10 @@ export function buildWhatsAppMessage(order, config) {
     "",
     ...filas,
     "",
-    `Subtotal: ${$(order.subtotal)}`,
-    `Envío: ${order.envio === 0 ? (c.entrega === "domicilio" ? "Gratis" : "—") : $(order.envio)}`,
-    `*Total: ${$(order.total)}*`,
+    `*Total productos: ${$(order.total)}*`,
+    c.entrega === "domicilio"
+      ? "Envío: por pagar (empresa y valor según destino)"
+      : "Retiro: sin costo",
     "",
     `Nombre: ${c.nombre.trim()}`,
     `Teléfono: ${c.telefono.trim()}`,

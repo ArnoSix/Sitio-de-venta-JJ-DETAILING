@@ -10,7 +10,9 @@ export const STORE_CONFIG = Object.freeze({
   moneda: "CLP",
   locale: "es-CL",
   entrega: {
-    domicilio: { activo: true, costo: 3990, gratisDesde: 40000 },
+    // El envío a domicilio siempre es POR PAGAR: el cliente lo paga al recibir.
+    // La empresa de transporte y el valor se coordinan por WhatsApp según el destino.
+    domicilio: { activo: true, detalle: "Por pagar · te indicamos empresa y valor según tu comuna" },
     retiro: { activo: true, detalle: "Punto de retiro a coordinar por WhatsApp" },
   },
   redes: {

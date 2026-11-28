@@ -7,7 +7,7 @@ Tienda online de **productos de limpieza automotriz**. El cliente navega el cat�
 - Catálogo con búsqueda (sin importar tildes), filtro por categoría y orden por precio/nombre.
 - Ofertas (% de descuento), productos destacados y control de stock (agotado / tope por stock).
 - Carrito persistente (se mantiene al recargar la página).
-- Envío con costo fijo y **envío gratis** desde un monto configurable; retiro sin costo.
+- Envío a domicilio **por pagar** (empresa y valor se coordinan según el destino) o retiro sin costo.
 - Checkout con validación y mensaje de WhatsApp con el detalle del pedido.
 - Diseño responsive (celular y escritorio), accesible y sin dependencias.
 
@@ -16,7 +16,7 @@ Tienda online de **productos de limpieza automotriz**. El cliente navega el cat�
 | Quiero…                                 | Archivo                         |
 |-----------------------------------------|---------------------------------|
 | Agregar / cambiar productos y precios   | `src/data/products.js`          |
-| Cambiar WhatsApp, costo de envío, redes | `src/config/store.config.js`    |
+| Cambiar WhatsApp, textos de entrega, redes | `src/config/store.config.js`    |
 | Cambiar el logo                         | reemplaza `assets/img/logo-fondo-oscuro.svg` (sitio) y `logo-fondo-claro.svg` (fondos blancos); los `.png` se usan al compartir el enlace |
 | Poner fotos de productos                | sube la foto (vertical 4:5, ideal 800×1000 en .webp o .jpg) a `assets/img/productos/` y escribe su ruta en `imagen`. Sin foto se muestra una ilustración del envase con tu marca |
 

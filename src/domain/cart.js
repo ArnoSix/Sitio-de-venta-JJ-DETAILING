@@ -60,11 +60,3 @@ export function getLines(cart, catalog) {
 export function subtotal(lines) {
   return lines.reduce((s, l) => s + l.total, 0);
 }
-
-/** Costo de envío según método de entrega y reglas de la tienda. */
-export function shippingCost(subtotalValue, metodo, entregaConfig) {
-  if (metodo !== "domicilio") return 0;
-  const { costo, gratisDesde } = entregaConfig.domicilio;
-  if (gratisDesde > 0 && subtotalValue >= gratisDesde) return 0;
-  return costo;
-}

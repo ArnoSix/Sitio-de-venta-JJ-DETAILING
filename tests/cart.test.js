@@ -1,12 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createCart, addItem, setQuantity, removeItem, countItems, getLines, subtotal, shippingCost } from "../src/domain/cart.js";
+import { createCart, addItem, setQuantity, removeItem, countItems, getLines, subtotal } from "../src/domain/cart.js";
 
 const shampoo = { id: "shampoo", nombre: "Shampoo", precio: 7990, stock: 3 };
 const cera = { id: "cera", nombre: "Cera", precio: 8990, stock: 10 };
 const agotado = { id: "toalla", nombre: "Toalla", precio: 10990, stock: 0 };
 const catalogo = [shampoo, cera, agotado];
-const entrega = { domicilio: { costo: 3990, gratisDesde: 40000 } };
 
 test("agregar un producto nuevo y sumar cantidades", () => {
   let c = addItem(createCart(), shampoo);
@@ -49,8 +48,3 @@ test("getLines ignora productos que ya no existen y calcula subtotal", () => {
   assert.equal(subtotal(lines), 17980);
 });
 
-test("envío: cobra bajo el mínimo, gratis sobre el mínimo, retiro sin costo", () => {
-  assert.equal(shippingCost(10000, "domicilio", entrega), 3990);
-  assert.equal(shippingCost(40000, "domicilio", entrega), 0);
-  assert.equal(shippingCost(10000, "retiro", entrega), 0);
-});
