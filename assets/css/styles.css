@@ -17,6 +17,7 @@
   --muted: #918a99;
   --accent: #cb6ce6;
   --accent-soft: rgba(203, 108, 230, .12);
+  --studio: #efedf1;
   --sale: #e8a0b4;
   --wa: #25d366;
   --error: #ff8a9b;
@@ -117,12 +118,19 @@ em { font-style: italic; color: var(--accent); }
 /* ---------- Tarjetas de producto ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 48px 28px; }
 .card { display: flex; flex-direction: column; }
+.card__visual { position: relative; }
 .card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: radial-gradient(120% 80% at 50% 30%, #221d29, var(--surface) 70%); display: grid; place-items: center; }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+/* Fotos de producto con fondo blanco: tarjeta clara tipo estudio fotográfico */
+.card__media--photo { background: var(--studio); }
+.card__media--photo img { object-fit: contain; mix-blend-mode: multiply; }
+.card__media--photo .badge { background: rgba(9, 8, 11, .82); border-color: transparent; }
+.card__media--photo .badge--sale { color: var(--sale); }
 .card__art { width: 62%; transition: transform .8s var(--ease); }
 .card__art svg { width: 100%; height: auto; display: block; }
 .card:hover .card__media img, .card:hover .card__art { transform: scale(1.05); }
 .card.is-out .card__media { opacity: .45; }
+.card.is-out .card__media--photo img { filter: grayscale(1); }
 .badge { position: absolute; top: 14px; left: 14px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 2px; background: rgba(9, 8, 11, .6); color: var(--text); font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; }
 .badge--sale { border-color: var(--sale); color: var(--sale); }
 .badge--muted { color: var(--muted); }
@@ -172,6 +180,8 @@ em { font-style: italic; color: var(--accent); }
 .line__icon { width: 64px; height: 80px; border-radius: var(--radius); background: var(--surface-2); display: grid; place-items: center; color: var(--accent); overflow: hidden; }
 .line__icon svg { width: 52px; height: auto; }
 .line__icon img { width: 100%; height: 100%; object-fit: cover; }
+.line__icon--photo { background: var(--studio); }
+.line__icon--photo img { object-fit: contain; mix-blend-mode: multiply; }
 .line__info { min-width: 0; }
 .line__name { margin: 0; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.2; }
 .line__meta { margin: 2px 0 10px; color: var(--muted); font-size: .76rem; }
@@ -219,7 +229,7 @@ body.no-scroll .toast { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); 
 #como-comprar, .footer { content-visibility: auto; contain-intrinsic-size: auto 600px; }
 
 /* ---------- Responsive ---------- */
-@media (hover: none) { .card__add { opacity: 1; transform: none; position: static; margin-top: 12px; } .card__media { display: grid; } }
+@media (hover: none) { .card__add { opacity: 1; transform: none; position: static; width: 100%; margin-top: 12px; } }
 @media (max-width: 900px) {
   .toolbar { flex-direction: column; align-items: stretch; }
   .toolbar__right { width: 100%; min-width: 0; }
@@ -246,9 +256,7 @@ body.no-scroll .toast { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); 
   .card__desc { display: none; }
   .badge { top: 10px; left: 10px; padding: 4px 7px; font-size: .54rem; letter-spacing: .14em; }
   .card__add { position: static; width: 100%; opacity: 1; transform: none; margin-top: 12px; min-height: 40px; padding: 0 10px; letter-spacing: .14em; }
-  .card__media { display: block; aspect-ratio: auto; background: none; }
-  .card__media > .card__art, .card__media > img { aspect-ratio: 4 / 5; width: 100%; padding: 14% 12% 4%; border-radius: var(--radius); background: radial-gradient(120% 80% at 50% 30%, #221d29, var(--surface) 70%); }
-  .card__media > img { padding: 0; }
+  .card__art { width: 76%; }
   .steps { grid-template-columns: 1fr; }
   .steps li, .steps li + li { padding: 26px 0; border-left: 0; }
   .steps li + li { border-top: 1px solid var(--line); }
@@ -256,3 +264,4 @@ body.no-scroll .toast { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); 
 }
 @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+.totals .row--total:first-child { border-top: 0; padding-top: 0; margin-top: 0; }

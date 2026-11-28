@@ -31,11 +31,15 @@ export function mountCatalogView({ store, products, config, onAdd }) {
     if (b) onAdd(b.dataset.add);
   });
 
+  // Versión liviana de la foto para celulares: "foto.webp" -> "foto-400.webp"
+  const small = (src) => src.replace(/(\.\w+)$/, "-400$1");
+
   function card(p) {
     const agotado = p.stock <= 0;
     const oferta = p.precioAntes && p.precioAntes > p.precio;
     const media = p.imagen
-      ? `<img src="${escapeHtml(p.imagen)}" alt="${escapeHtml(p.nombre)}" loading="lazy" decoding="async" width="400" height="500">`
+      ? `<img src="${escapeHtml(p.imagen)}" srcset="${escapeHtml(small(p.imagen))} 400w, ${escapeHtml(p.imagen)} 800w"
+           sizes="(max-width: 720px) 50vw, 280px" alt="${escapeHtml(p.nombre)}" loading="lazy" decoding="async" width="800" height="1000">`
       : `<div class="card__art">${productArt(p)}</div>`;
     const badge = agotado
       ? '<span class="badge badge--muted">Agotado</span>'
@@ -46,8 +50,8 @@ export function mountCatalogView({ store, products, config, onAdd }) {
           : "";
     return `
       <article class="card${agotado ? " is-out" : ""}">
-        <div class="card__media">
-          ${media}${badge}
+        <div class="card__visual">
+          <div class="card__media${p.imagen ? " card__media--photo" : ""}">${media}${badge}</div>
           <button type="button" class="btn btn--primary card__add" data-add="${escapeHtml(p.id)}" ${agotado ? "disabled" : ""} aria-label="Agregar ${escapeHtml(p.nombre)} al carrito">
             ${agotado ? "Sin stock" : "Agregar"}
           </button>

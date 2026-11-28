@@ -61,7 +61,7 @@ export function mountCartView({ store, products, config, onQuantity, onRemove, o
   function line({ product: p, cantidad, total }) {
     return `
       <li class="line">
-        <div class="line__icon">${p.imagen ? `<img src="${escapeHtml(p.imagen)}" alt="">` : productArt(p)}</div>
+        <div class="line__icon${p.imagen ? " line__icon--photo" : ""}">${p.imagen ? `<img src="${escapeHtml(p.imagen.replace(/(\.\w+)$/, "-400$1"))}" alt="" width="64" height="80">` : productArt(p)}</div>
         <div class="line__info">
           <p class="line__name">${escapeHtml(p.nombre)}</p>
           <p class="line__meta">${p.tamano ? `${escapeHtml(p.tamano)} · ` : ""}${money(p.precio)} c/u</p>
