@@ -26,9 +26,9 @@ export function validateCustomer(datos) {
  * El total incluye solo los productos: el envío a domicilio es siempre
  * por pagar y su valor depende de la empresa y el destino.
  */
-export function buildOrder(lines, datos) {
+export function buildOrder(lines, datos, numero = null) {
   const total = subtotal(lines);
-  return { lines, cliente: datos, total };
+  return { lines, cliente: datos, total, numero };
 }
 
 export function buildWhatsAppMessage(order, config) {
@@ -38,7 +38,7 @@ export function buildWhatsAppMessage(order, config) {
     (l) => `• ${l.cantidad} x ${l.product.nombre}${l.product.tamano ? ` (${l.product.tamano})` : ""} — ${$(l.total)}`
   );
   const partes = [
-    `¡Hola ${config.nombre}! Quiero hacer este pedido:`,
+    `¡Hola ${config.nombre}! Quiero hacer este pedido${order.numero ? ` (N° ${order.numero})` : ""}:`,
     "",
     ...filas,
     "",

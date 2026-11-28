@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Administración · JJ DETAILING</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09080b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin" data-vista="cargando">
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><img src="assets/img/logo-fondo-oscuro.svg" alt="JJ DETAILING Car Wash, ver tienda" width="63" height="48"></a>
+      <p class="admin-title">Administración <span class="admin-mode" id="admin-mode" hidden>Demo</span></p>
+      <div class="admin-user">
+        <span id="admin-email"></span>
+        <a href="index.html" class="link" target="_blank" rel="noopener">Ver tienda</a>
+        <button type="button" class="link" id="logout">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <p class="demo-banner" id="demo-banner" hidden>
+    <strong>Modo demostración.</strong> Los productos son los tuyos, pero los pedidos y costos son de ejemplo y los cambios se guardan solo en este navegador.
+    Para usar datos reales, conecta Supabase (ver <code>docs/ADMINISTRADOR.md</code>).
+    <button type="button" class="link" id="demo-reset">Reiniciar datos de ejemplo</button>
+  </p>
+
+  <main>
+    <!-- Inicio de sesión -->
+    <section class="login vista vista--login" aria-labelledby="login-title">
+      <form id="login-form" class="login__card" novalidate>
+        <p class="eyebrow">Acceso privado</p>
+        <h1 id="login-title">Administración</h1>
+        <label class="field"><span>Correo</span><input id="login-email" name="email" type="email" autocomplete="username" required></label>
+        <label class="field"><span>Contraseña</span><input id="login-pass" name="password" type="password" autocomplete="current-password" required></label>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button type="submit" class="btn btn--primary btn--block">Entrar</button>
+      </form>
+    </section>
+
+    <p class="vista vista--cargando cargando">Cargando…</p>
+
+    <!-- Panel -->
+    <div class="vista vista--panel container">
+      <nav class="tabs" aria-label="Secciones">
+        <a href="#pedidos" data-tab="pedidos">Pedidos <span class="tabs__count" id="count-nuevos" hidden></span></a>
+        <a href="#productos" data-tab="productos">Productos <span class="tabs__count tabs__count--warn" id="count-stock" hidden></span></a>
+        <a href="#ventas" data-tab="ventas">Ventas</a>
+        <a href="#configuracion" data-tab="configuracion">Configuración</a>
+      </nav>
+      <section class="tab" id="tab-pedidos" aria-label="Pedidos"></section>
+      <section class="tab" id="tab-productos" aria-label="Productos"></section>
+      <section class="tab" id="tab-ventas" aria-label="Ventas"></section>
+      <section class="tab" id="tab-configuracion" aria-label="Configuración"></section>
+    </div>
+  </main>
+
+  <dialog class="dlg" id="dlg-pedido" aria-labelledby="dlg-pedido-title"></dialog>
+  <dialog class="dlg" id="dlg-producto" aria-labelledby="dlg-producto-title"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/pages/admin.js"></script>
+</body>
+</html>

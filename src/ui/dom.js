@@ -73,6 +73,12 @@ export function productArt(p) {
   return `<svg class="art" viewBox="0 0 120 160" role="img" aria-label="${escapeHtml(p.nombre)}">${defs}${sombra}${cuerpo}</svg>`;
 }
 
+/**
+ * Versión liviana (400 px) de una foto preparada con tools/fotos.
+ * Las fotos subidas desde el panel de administrador no la tienen: se usa la original.
+ */
+export const fotoMovil = (src) => (/^assets\/img\/productos\/.+\.webp$/.test(src) ? src.replace(/\.webp$/, "-400.webp") : src);
+
 let toastTimer;
 /** Muestra un aviso breve. Opcionalmente con un enlace: { href, label }. */
 export function toast(mensaje, enlace) {

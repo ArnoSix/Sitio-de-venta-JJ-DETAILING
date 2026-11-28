@@ -3,7 +3,7 @@
  * y confirmación del pedido por WhatsApp.
  * Fases: "compra" (carrito + datos) → "listo" (abrir WhatsApp) → "enviado".
  */
-import { $, escapeHtml, productArt } from "./dom.js";
+import { $, escapeHtml, productArt, fotoMovil } from "./dom.js";
 import { formatMoney } from "../domain/money.js";
 import { getLines, subtotal, countItems } from "../domain/cart.js";
 
@@ -39,12 +39,23 @@ export function mountCartPage(app) {
     const error = form.querySelector(`[data-error="${e.target.name}"]`);
     if (error) error.textContent = "";
   });
-  form.addEventListener("submit", (e) => {
+  const enviar = form.querySelector('[type="submit"]');
+  const errorGeneral = $("#checkout-error");
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const { errores, url } = app.prepararPedido(Object.fromEntries(new FormData(form)));
+    errorGeneral.textContent = "";
+    enviar.disabled = true;
+    enviar.textContent = "Confirmando…";
+    const { errores, error, url } = await app.prepararPedido(Object.fromEntries(new FormData(form)));
+    enviar.disabled = false;
+    enviar.textContent = "Confirmar pedido";
     form.querySelectorAll("[data-error]").forEach((el) => (el.textContent = errores?.[el.dataset.error] ?? ""));
     if (errores) {
       form.querySelector(`[name="${Object.keys(errores)[0]}"]`)?.focus();
+      return;
+    }
+    if (error) {
+      errorGeneral.textContent = error;
       return;
     }
     store.setState({ fase: "listo", pedidoUrl: url });
@@ -63,7 +74,7 @@ export function mountCartPage(app) {
   // ---------- Dibujo ----------
   function line({ product: p, cantidad, total }) {
     const img = p.imagen
-      ? `<img src="${escapeHtml(p.imagen.replace(/(\.\w+)$/, "-400$1"))}" alt="" width="96" height="120" loading="lazy">`
+      ? `<img src="${escapeHtml(fotoMovil(p.imagen))}" alt="" width="96" height="120" loading="lazy">`
       : productArt(p);
     return `
       <li class="cline">

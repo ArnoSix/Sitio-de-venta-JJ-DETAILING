@@ -2,7 +2,7 @@
  * UI: vista del catálogo (filtros + grilla de productos).
  * Solo dibuja y emite intenciones; la lógica vive en dominio/servicios.
  */
-import { $, escapeHtml, productArt } from "./dom.js";
+import { $, escapeHtml, productArt, fotoMovil } from "./dom.js";
 import { formatMoney } from "../domain/money.js";
 import { getCategories, queryProducts } from "../services/catalogService.js";
 
@@ -31,15 +31,15 @@ export function mountCatalogView({ store, products, config, onAdd }) {
     if (b) onAdd(b.dataset.add);
   });
 
-  // Versión liviana de la foto para celulares: "foto.webp" -> "foto-400.webp"
-  const small = (src) => src.replace(/(\.\w+)$/, "-400$1");
 
   function card(p) {
     const agotado = p.stock <= 0;
     const oferta = p.precioAntes && p.precioAntes > p.precio;
     const media = p.imagen
-      ? `<img src="${escapeHtml(p.imagen)}" srcset="${escapeHtml(small(p.imagen))} 400w, ${escapeHtml(p.imagen)} 800w"
-           sizes="(max-width: 720px) 50vw, 280px" alt="${escapeHtml(p.nombre)}" loading="lazy" decoding="async" width="800" height="1000">`
+      ? fotoMovil(p.imagen) !== p.imagen
+        ? `<img src="${escapeHtml(p.imagen)}" srcset="${escapeHtml(fotoMovil(p.imagen))} 400w, ${escapeHtml(p.imagen)} 800w"
+             sizes="(max-width: 720px) 50vw, 280px" alt="${escapeHtml(p.nombre)}" loading="lazy" decoding="async" width="800" height="1000">`
+        : `<img src="${escapeHtml(p.imagen)}" alt="${escapeHtml(p.nombre)}" loading="lazy" decoding="async" width="800" height="1000">`
       : `<div class="card__art">${productArt(p)}</div>`;
     const badge = agotado
       ? '<span class="badge badge--muted">Agotado</span>'

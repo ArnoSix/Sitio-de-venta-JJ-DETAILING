@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="modulepreload" href="src/pages/carrito.js">
   <link rel="modulepreload" href="src/app.js">
+  <link rel="modulepreload" href="src/config/backend.js">
+  <link rel="modulepreload" href="src/services/catalogSource.js">
+  <link rel="modulepreload" href="src/services/supabaseRest.js">
   <link rel="modulepreload" href="src/config/store.config.js">
   <link rel="modulepreload" href="src/data/products.js">
   <link rel="modulepreload" href="src/domain/cart.js">
@@ -84,6 +87,7 @@
                 <div class="row row--total"><span>Total productos</span><span id="summary-total"></span></div>
                 <p class="hint" id="summary-hint"></p>
               </div>
+              <p class="form-error" id="checkout-error" role="alert"></p>
               <button type="submit" class="btn btn--primary btn--block">Confirmar pedido</button>
               <p class="summary__note">Al confirmar te llevamos a WhatsApp con el detalle de tu pedido.</p>
             </form>

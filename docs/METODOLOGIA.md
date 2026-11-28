@@ -54,6 +54,11 @@ Prioridad MoSCoW: **M** = Must, **S** = Should, **C** = Could. Estimación en pu
 | HU-10 | Como **dueño** quiero publicar la tienda en internet con mi dominio | M | 2 | 📋 Sprint 2 |
 | HU-15 | Como **cliente** quiero revisar mi carrito en una página propia, con espacio para mis datos | S | 3 | ✅ Sprint 2 |
 | HU-11 | Como **cliente** quiero ver el detalle ampliado de un producto | S | 3 | 📋 Sprint 2 |
+| HU-16 | Como **dueño** quiero un panel privado para administrar productos, stock y costos | M | 5 | ✅ Sprint 3 |
+| HU-17 | Como **dueño** quiero que cada pedido quede registrado y poder cambiar su estado (el stock se descuenta al pagar) | M | 8 | ✅ Sprint 3 |
+| HU-18 | Como **dueño** quiero ver ventas, ganancia, más vendidos y stock bajo, y exportarlos a Excel | S | 5 | ✅ Sprint 3 |
+| HU-19 | Como **dueño** quiero cambiar WhatsApp, textos de entrega y redes sin tocar código | S | 2 | ✅ Sprint 3 |
+| HU-20 | Como **dueño** quiero conectar el panel a mi cuenta de Supabase | M | 2 | 🔄 Sprint 3 (requiere al Product Owner) |
 | HU-12 | Como **cliente** quiero pagar en línea con tarjeta (Webpay / Mercado Pago) | C | 8 | Backlog |
 | HU-13 | Como **dueño** quiero administrar el catálogo desde una planilla | C | 5 | Backlog |
 
@@ -84,6 +89,12 @@ Prioridad MoSCoW: **M** = Must, **S** = Should, **C** = Could. Estimación en pu
 - **Historias:** HU-01 a HU-08 (25 pts).
 - **Incremento:** catálogo, filtros, carrito persistente, entrega, checkout y documentación de arquitectura.
 - **Calidad:** 17 pruebas unitarias en verde, CI configurado, verificación en móvil y escritorio.
+
+### Sprint 3 — "Panel de administrador" ✅
+
+- **Objetivo:** que el dueño administre la tienda sin tocar código.
+- **Historias:** HU-16 a HU-19 (20 pts) terminadas; HU-20 espera la cuenta de Supabase.
+- **Calidad:** 27 pruebas unitarias + pruebas de seguridad de la base de datos (RLS, precios del servidor, stock) en PostgreSQL local; panel probado de punta a punta en celular y computador.
 
 ### Sprint 2 — "Lista para publicar" 📋
 

@@ -96,12 +96,15 @@ sequenceDiagram
 ```
 ├── index.html               Tienda (catálogo)
 ├── carrito.html             Página del carrito y datos de entrega
+├── admin.html               Panel de administrador
+├── supabase/                Esquema SQL, datos iniciales y pruebas de la base de datos
 ├── assets/
 │   ├── css/styles.css       Estilos (tokens de diseño en :root)
 │   └── img/productos/       Fotos de productos
 ├── src/
 │   ├── app.js               Núcleo: estado, persistencia, casos de uso
-│   ├── pages/               Punto de entrada de cada página
+│   ├── pages/               Punto de entrada de cada página (tienda, carrito, admin)
+│   ├── admin/               Panel: fuentes de datos y vistas por pestaña
 │   ├── config/              Configuración de la tienda
 │   ├── data/                Catálogo de productos
 │   ├── domain/              Reglas de negocio puras
@@ -117,6 +120,21 @@ sequenceDiagram
 - **Tienda (`index.html`)**: catálogo, filtros y botón *Agregar*. El aviso ofrece un enlace *Ver carrito*.
 - **Carrito (`carrito.html`)**: productos con cantidades, datos de entrega y confirmación. Fases: compra → listo (abrir WhatsApp) → enviado.
 - El carrito vive en `localStorage` y se **sincroniza entre pestañas** con el evento `storage`: si el cliente agrega productos en la tienda con el carrito abierto en otra pestaña, ambas se actualizan.
+
+### Backend y panel de administrador
+
+```mermaid
+flowchart LR
+    T[Tienda<br/>index.html · carrito.html] -- REST: leer productos/config --> SB[(Supabase<br/>PostgreSQL + RLS)]
+    T -- rpc crear_pedido --> SB
+    A[Panel<br/>admin.html] -- supabase-js: login, CRUD, rpc cambiar_estado_pedido --> SB
+    A -- fotos --> ST[(Supabase Storage)]
+```
+
+- `src/services/catalogSource.js`: la tienda lee de Supabase o, si no está configurado o falla la red, del catálogo local.
+- `src/admin/`: panel con dos fuentes intercambiables (`supabaseSource`, `demoSource`) y vistas por pestaña.
+- Reglas de negocio puras y probadas: `domain/orderStatus.js` (estados y stock) y `domain/reports.js` (ventas, ganancia, más vendidos, CSV).
+- Detalle y seguridad: [ADMINISTRADOR.md](ADMINISTRADOR.md) y [ADR-0003](adr/0003-supabase-para-administrador.md).
 
 ## 6. Atributos de calidad
 

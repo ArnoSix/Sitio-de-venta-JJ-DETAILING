@@ -6,7 +6,7 @@ import { mountCatalogView } from "../ui/catalogView.js";
 import { mountLayout } from "../ui/layoutView.js";
 import { toast } from "../ui/dom.js";
 
-const app = createApp({ filtros: { texto: "", categoria: "Todas", orden: "destacados" } });
+const app = await createApp({ filtros: { texto: "", categoria: "Todas", orden: "destacados" } });
 
 mountLayout(app);
 mountCatalogView({

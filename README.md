@@ -11,6 +11,10 @@ Tienda online de **productos de limpieza automotriz**. El cliente navega el cat�
 - Checkout con validación y mensaje de WhatsApp con el detalle del pedido.
 - Diseño responsive (celular y escritorio), accesible y sin dependencias.
 
+## Panel de administrador
+
+En **`/admin.html`**: pedidos, productos y stock, ventas y ganancias, y configuración. Funciona en modo demostración hasta conectar Supabase. Guía completa: [docs/ADMINISTRADOR.md](docs/ADMINISTRADOR.md).
+
 ## Cómo editar la tienda (sin programar)
 
 | Quiero…                                 | Archivo                         |
@@ -52,4 +56,5 @@ Ejecuta las pruebas unitarias del dominio y servicios (Node 18+, sin instalar na
 
 - [Arquitectura de software](docs/ARQUITECTURA.md)
 - [Metodología de trabajo (Scrum)](docs/METODOLOGIA.md)
+- [Panel de administrador y conexión con Supabase](docs/ADMINISTRADOR.md)
 - [Decisiones de arquitectura (ADR)](docs/adr/)

@@ -51,7 +51,7 @@ em { font-style: italic; color: var(--accent); }
 .btn:disabled { opacity: .35; cursor: not-allowed; }
 .btn--primary { background: var(--text); color: var(--bg); }
 .btn--primary:not(:disabled):hover { background: var(--accent); color: var(--bg); }
-.btn--ghost { border-color: var(--line-strong); }
+.btn--ghost { border-color: var(--line-strong); background: transparent; color: var(--text); }
 .btn--ghost:hover { border-color: var(--text); }
 .btn--wa { background: var(--wa); color: #04210f; }
 .btn--block { width: 100%; }
@@ -230,6 +230,8 @@ body[data-fase="enviado"] .fase--enviado { display: grid; }
 .summary { position: sticky; top: 96px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
 .summary__title { font-size: 1.7rem; margin-bottom: 4px; }
 .summary__total { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.form-error { margin: 0; color: var(--error); font-size: .82rem; }
+.form-error:empty { display: none; }
 .summary__note { margin: 0; color: var(--muted); font-size: .75rem; text-align: center; }
 .checkout .btn { margin-top: 4px; }
 
