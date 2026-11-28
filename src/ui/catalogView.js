@@ -53,7 +53,7 @@ export function mountCatalogView({ store, products, config, onAdd }) {
           </button>
         </div>
         <div class="card__body">
-          <p class="card__cat">${escapeHtml(p.categoria)} · ${escapeHtml(p.tamano)}</p>
+          <p class="card__cat">${escapeHtml(p.categoria)}${p.tamano ? ` · ${escapeHtml(p.tamano)}` : ""}</p>
           <h3 class="card__title">${escapeHtml(p.nombre)}</h3>
           <p class="card__desc">${escapeHtml(p.descripcion)}</p>
           <p class="price">${money(p.precio)}${oferta ? ` <s>${money(p.precioAntes)}</s>` : ""}</p>

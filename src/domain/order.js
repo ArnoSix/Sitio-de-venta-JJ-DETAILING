@@ -35,7 +35,7 @@ export function buildWhatsAppMessage(order, config) {
   const $ = (n) => formatMoney(n, config);
   const c = order.cliente;
   const filas = order.lines.map(
-    (l) => `• ${l.cantidad} x ${l.product.nombre} (${l.product.tamano}) — ${$(l.total)}`
+    (l) => `• ${l.cantidad} x ${l.product.nombre}${l.product.tamano ? ` (${l.product.tamano})` : ""} — ${$(l.total)}`
   );
   const partes = [
     `¡Hola ${config.nombre}! Quiero hacer este pedido:`,

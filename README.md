@@ -20,7 +20,7 @@ Tienda online de **productos de limpieza automotriz**. El cliente navega el cat�
 | Cambiar el logo                         | reemplaza `assets/img/logo-fondo-oscuro.svg` (sitio) y `logo-fondo-claro.svg` (fondos blancos); los `.png` se usan al compartir el enlace |
 | Poner fotos de productos                | sube la foto (vertical 4:5, ideal 800×1000 en .webp o .jpg) a `assets/img/productos/` y escribe su ruta en `imagen`. Sin foto se muestra una ilustración del envase con tu marca |
 
-> ⚠️ Los productos y precios actuales son **ejemplos**. Reemplázalos por los tuyos.
+> El catálogo se cargó desde la planilla *Productos punto de venta*. El costo de compra **no** se publica: solo precio de venta y stock.
 
 ## Ejecutar en tu computador
 

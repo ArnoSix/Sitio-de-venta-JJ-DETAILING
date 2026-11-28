@@ -14,12 +14,12 @@ test("ids del catálogo son únicos y precios válidos", () => {
 
 test("búsqueda sin tildes ni mayúsculas", () => {
   const r = queryProducts(PRODUCTS, { texto: "CERAMICO" });
-  assert.ok(r.some((p) => p.id === "sellador-ceramico"));
+  assert.ok(r.some((p) => p.id === "mceramic-5h"));
 });
 
 test("filtra por categoría y ordena por precio", () => {
-  const r = queryProducts(PRODUCTS, { categoria: "Interior", orden: "precio-asc" });
-  assert.ok(r.every((p) => p.categoria === "Interior"));
+  const r = queryProducts(PRODUCTS, { categoria: "Neumáticos", orden: "precio-asc" });
+  assert.ok(r.every((p) => p.categoria === "Neumáticos"));
   assert.deepEqual(r.map((p) => p.precio), [...r.map((p) => p.precio)].sort((a, b) => a - b));
 });
 

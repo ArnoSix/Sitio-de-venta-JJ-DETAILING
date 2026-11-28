@@ -9,9 +9,15 @@ export function escapeHtml(value) {
 
 /**
  * Ilustración del envase cuando el producto aún no tiene foto.
- * Tipo según categoría: atomizador, botella o paños (accesorios).
+ * Tipo según el campo `envase` del producto (o la categoría si no lo tiene).
  */
 const SPRAY = new Set(["Interior", "Llantas y neumáticos"]);
+
+function tipoEnvase(p) {
+  if (p.envase) return p.envase;
+  if (p.categoria === "Accesorios") return "panos";
+  return SPRAY.has(p.categoria) ? "atomizador" : "botella";
+}
 
 export function productArt(p) {
   const uid = `a${p.id.replace(/[^a-z0-9]/gi, "")}`;
@@ -24,16 +30,31 @@ export function productArt(p) {
     <rect x="40" y="${y}" width="40" height="40" rx="2" fill="#f3eff6" fill-opacity=".04" stroke="#cb6ce6" stroke-opacity=".45" stroke-width=".6"/>
     <text x="60" y="${y + 17}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="12" fill="#cb6ce6">JJ</text>
     <text x="60" y="${y + 25}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="3.6" letter-spacing="1.2" fill="#f3eff6" fill-opacity=".7">DETAILING</text>
-    <text x="60" y="${y + 34}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="3.6" letter-spacing=".8" fill="#918a99">${escapeHtml(p.tamano.toUpperCase())}</text>`;
+    <text x="60" y="${y + 34}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="3.6" letter-spacing=".8" fill="#918a99">${escapeHtml((p.tamano || "").toUpperCase())}</text>`;
+  const tipo = tipoEnvase(p);
   let cuerpo;
-  if (p.categoria === "Accesorios") {
+  if (tipo === "bidon") {
+    cuerpo = `
+      <path d="M30 34h28v10h26a8 8 0 0 1 8 8v86a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V52a8 8 0 0 1 2-6z" fill="url(#${uid}b)" stroke="#f3eff6" stroke-opacity=".12" stroke-width=".6"/>
+      <path d="M62 30h18a6 6 0 0 1 6 6v8h-6v-6H62z" fill="#1d1922" stroke="#f3eff6" stroke-opacity=".1" stroke-width=".6"/>
+      <rect x="34" y="20" width="20" height="14" rx="3" fill="url(#${uid}c)"/>
+      <rect x="33" y="56" width="3" height="80" rx="1.5" fill="#fff" opacity=".07"/>
+      <g transform="translate(0 6)">${etiqueta(84)}</g>`;
+  } else if (tipo === "frasco") {
+    cuerpo = `
+      <rect x="52" y="44" width="16" height="22" rx="3" fill="url(#${uid}c)"/>
+      <rect x="54" y="66" width="12" height="8" fill="#1d1922"/>
+      <rect x="38" y="74" width="44" height="72" rx="6" fill="url(#${uid}b)" stroke="#f3eff6" stroke-opacity=".12" stroke-width=".6"/>
+      <rect x="43" y="80" width="3" height="58" rx="1.5" fill="#fff" opacity=".08"/>
+      ${etiqueta(92)}`;
+  } else if (tipo === "panos") {
     cuerpo = `
       <rect x="22" y="112" width="76" height="20" rx="4" fill="#2a2430"/>
       <rect x="26" y="94" width="70" height="20" rx="4" fill="url(#${uid}c)" opacity=".9"/>
       <rect x="20" y="76" width="74" height="20" rx="4" fill="#1d1922" stroke="#f3eff6" stroke-opacity=".08"/>
       <path d="M26 86h62" stroke="#cb6ce6" stroke-opacity=".5" stroke-width=".6" stroke-dasharray="2 2"/>
       <text x="57" y="125" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="9" fill="#cb6ce6">JJ</text>`;
-  } else if (SPRAY.has(p.categoria)) {
+  } else if (tipo === "atomizador") {
     cuerpo = `
       <path d="M48 22h26a4 4 0 0 1 4 4v4h10v6H78v4H48z" fill="#1d1922" stroke="#f3eff6" stroke-opacity=".1" stroke-width=".6"/>
       <path d="M54 40l-4 16h8l2-16z" fill="#16131a"/>
