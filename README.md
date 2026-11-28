@@ -17,6 +17,7 @@ Tienda online de **productos de limpieza automotriz**. El cliente navega el cat�
 |-----------------------------------------|---------------------------------|
 | Agregar / cambiar productos y precios   | `src/data/products.js`          |
 | Cambiar WhatsApp, costo de envío, redes | `src/config/store.config.js`    |
+| Cambiar el logo                         | reemplaza `assets/img/logo-fondo-oscuro.png` (sitio) y `logo-fondo-claro.png` (fondos blancos) |
 | Poner fotos de productos                | sube la foto a `assets/img/productos/` y escribe su ruta en `imagen` |
 
 > ⚠️ Los productos y precios actuales son **ejemplos**. Reemplázalos por los tuyos.
