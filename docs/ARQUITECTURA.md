@@ -1,0 +1,124 @@
+# Arquitectura de software
+
+## 1. Contexto
+
+| Aspecto           | Decisión                                                            |
+|-------------------|---------------------------------------------------------------------|
+| Tipo de sistema   | Tienda web estática (SPA ligera) sin backend                        |
+| Usuarios          | Clientes que compran productos de limpieza automotriz en Chile      |
+| Canal de cierre   | WhatsApp: el pedido se envía como mensaje al vendedor ([ADR-0002](adr/0002-pedidos-por-whatsapp.md)) |
+| Tecnología        | HTML + CSS + JavaScript (ES Modules), sin frameworks ([ADR-0001](adr/0001-sitio-estatico-sin-framework.md)) |
+| Hosting           | Cualquier hosting estático (GitHub Pages, Netlify, Vercel)          |
+
+## 2. Estilo arquitectónico: capas + arquitectura limpia
+
+El código está organizado en **capas** con una regla de dependencia: las capas externas
+conocen a las internas, nunca al revés. El **dominio** no sabe que existe el navegador.
+
+```mermaid
+flowchart TB
+    subgraph UI["UI (src/ui)"]
+        CV[catalogView]
+        KV[cartView]
+        DOM[dom utils]
+    end
+    subgraph SRV["Servicios (src/services)"]
+        ST[store · Observer]
+        CR[cartRepository · Repository]
+        CS[catalogService]
+    end
+    subgraph DOM2["Dominio (src/domain)"]
+        CART[cart]
+        ORD[order]
+        MON[money]
+    end
+    subgraph DATA["Config y datos"]
+        CFG[store.config]
+        PRD[products]
+    end
+    MAIN[main.js · composition root] --> UI
+    MAIN --> SRV
+    MAIN --> DOM2
+    MAIN --> DATA
+    UI --> SRV
+    UI --> DOM2
+    SRV --> DOM2
+```
+
+| Capa | Carpeta | Responsabilidad | ¿Depende del navegador? |
+|------|---------|-----------------|--------------------------|
+| Configuración y datos | `src/config`, `src/data` | Datos que edita el dueño: WhatsApp, envío, catálogo | No |
+| Dominio | `src/domain` | Reglas de negocio puras: carrito, stock, envío, pedido, formato CLP | No |
+| Servicios | `src/services` | Estado de la app, persistencia, consultas al catálogo | Solo `cartRepository` (inyectable) |
+| UI | `src/ui` | Dibujar HTML y traducir eventos del usuario en intenciones | Sí |
+| Composition root | `src/main.js` | Crea las dependencias, define casos de uso y conecta las vistas | Sí |
+
+## 3. Patrones de diseño utilizados
+
+| Patrón | Dónde | Para qué |
+|--------|-------|----------|
+| **Funciones puras / inmutabilidad** | `domain/cart.js` | Cada operación devuelve un carrito nuevo → fácil de probar, sin efectos colaterales |
+| **Observer (Pub/Sub)** | `services/store.js` | Las vistas se suscriben al estado y se redibujan solas |
+| **Repository** | `services/cartRepository.js` | Aísla el almacenamiento (hoy `localStorage`, mañana una API) |
+| **Inyección de dependencias** | `createCartRepository(storage)`, `mount*View({...})` | Cambiar implementaciones y probar sin navegador |
+| **Composition root** | `main.js` | Un único lugar que conoce a todas las capas |
+| **Configuración externa** | `store.config.js` | Cambiar reglas de negocio sin tocar código |
+
+## 4. Flujo principal: realizar un pedido
+
+```mermaid
+sequenceDiagram
+    actor C as Cliente
+    participant UI as cartView
+    participant M as main (caso de uso)
+    participant D as domain/order
+    participant S as store
+    participant W as WhatsApp
+    C->>UI: Completa datos y pulsa "Enviar pedido"
+    UI->>M: onCheckout(datos)
+    M->>D: validateCustomer(datos)
+    alt datos inválidos
+        D-->>UI: errores por campo
+    else datos válidos
+        M->>D: buildOrder + buildWhatsAppMessage
+        M->>W: abre wa.me con el mensaje
+        M->>S: vaciar carrito
+        S-->>UI: redibujar
+    end
+```
+
+## 5. Estructura de carpetas
+
+```
+├── index.html               Estructura de la página
+├── assets/
+│   ├── css/styles.css       Estilos (tokens de diseño en :root)
+│   └── img/productos/       Fotos de productos
+├── src/
+│   ├── main.js              Composition root + casos de uso
+│   ├── config/              Configuración de la tienda
+│   ├── data/                Catálogo de productos
+│   ├── domain/              Reglas de negocio puras
+│   ├── services/            Estado, persistencia, consultas
+│   └── ui/                  Vistas
+├── tests/                   Pruebas unitarias (node:test)
+├── docs/                    Arquitectura, metodología y ADR
+└── .github/workflows/ci.yml Integración continua
+```
+
+## 6. Atributos de calidad
+
+| Atributo | Cómo se logra |
+|----------|---------------|
+| **Mantenibilidad** | Capas con responsabilidad única; productos y reglas en archivos de configuración |
+| **Testabilidad** | Dominio puro probado con `node --test`; CI en cada push |
+| **Rendimiento** | Sin frameworks ni build; ~30 KB de código; imágenes con `loading="lazy"` |
+| **Seguridad** | Todo texto se escapa antes de insertarse (`escapeHtml`); sin datos sensibles ni pagos en el sitio |
+| **Usabilidad / accesibilidad** | Diseño responsive, etiquetas ARIA, foco visible, `prefers-reduced-motion` |
+| **Escalabilidad** | El Repository y el catálogo permiten migrar a una API o a pagos en línea sin reescribir la UI |
+
+## 7. Evolución prevista
+
+1. Fotos reales de productos.
+2. Pago en línea (Mercado Pago / Webpay) como nuevo caso de uso junto a WhatsApp.
+3. Catálogo desde una planilla o API (cambiar solo `src/data`).

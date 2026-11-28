@@ -1,0 +1,54 @@
+# JJ DETAILING — Tienda web
+
+Tienda online de **productos de limpieza automotriz**. El cliente navega el catálogo, arma su carrito, elige **envío a domicilio o retiro** y envía el pedido listo por **WhatsApp** (+56 9 6195 8436). Precios en pesos chilenos (CLP).
+
+## Características
+
+- Catálogo con búsqueda (sin importar tildes), filtro por categoría y orden por precio/nombre.
+- Ofertas (% de descuento), productos destacados y control de stock (agotado / tope por stock).
+- Carrito persistente (se mantiene al recargar la página).
+- Envío con costo fijo y **envío gratis** desde un monto configurable; retiro sin costo.
+- Checkout con validación y mensaje de WhatsApp con el detalle del pedido.
+- Diseño responsive (celular y escritorio), accesible y sin dependencias.
+
+## Cómo editar la tienda (sin programar)
+
+| Quiero…                                 | Archivo                         |
+|-----------------------------------------|---------------------------------|
+| Agregar / cambiar productos y precios   | `src/data/products.js`          |
+| Cambiar WhatsApp, costo de envío, redes | `src/config/store.config.js`    |
+| Poner fotos de productos                | sube la foto a `assets/img/productos/` y escribe su ruta en `imagen` |
+
+> ⚠️ Los productos y precios actuales son **ejemplos**. Reemplázalos por los tuyos.
+
+## Ejecutar en tu computador
+
+El sitio usa módulos de JavaScript, así que debe abrirse con un servidor (no con doble clic):
+
+```bash
+npm start        # o: python3 -m http.server 8080
+```
+
+Luego abre <http://localhost:8080>.
+
+## Pruebas
+
+```bash
+npm test
+```
+
+Ejecuta las pruebas unitarias del dominio y servicios (Node 18+, sin instalar nada). También corren automáticamente en GitHub Actions en cada push.
+
+## Publicar gratis (GitHub Pages)
+
+1. En GitHub: **Settings → Pages**.
+2. En *Source* elige **Deploy from a branch**, rama `main`, carpeta `/ (root)` y guarda.
+3. En un par de minutos el sitio queda en `https://arnosix.github.io/sitio-de-venta-jj-detailing/`.
+
+> GitHub Pages en repositorios **privados** requiere un plan pagado. Si tu cuenta es gratuita, haz el repositorio público o usa Netlify / Vercel (gratis, conectando este repo).
+
+## Documentación
+
+- [Arquitectura de software](docs/ARQUITECTURA.md)
+- [Metodología de trabajo (Scrum)](docs/METODOLOGIA.md)
+- [Decisiones de arquitectura (ADR)](docs/adr/)

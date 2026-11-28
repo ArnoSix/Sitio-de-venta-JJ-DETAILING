@@ -1,0 +1,12 @@
+{
+  "name": "sitio-de-venta-jj-detailing",
+  "version": "1.0.0",
+  "description": "Tienda web de productos de limpieza automotriz JJ DETAILING",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
