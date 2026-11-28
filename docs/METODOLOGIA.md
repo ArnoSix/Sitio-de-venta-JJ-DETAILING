@@ -52,6 +52,7 @@ Prioridad MoSCoW: **M** = Must, **S** = Should, **C** = Could. Estimación en pu
 | HU-14 | Como **dueño** quiero cargar mis productos reales desde mi planilla (sin publicar costos) | M | 2 | ✅ Sprint 2 |
 | HU-09 | Como **dueño** quiero mostrar fotos reales de mis productos | M | 3 | ✅ Sprint 2 |
 | HU-10 | Como **dueño** quiero publicar la tienda en internet con mi dominio | M | 2 | 📋 Sprint 2 |
+| HU-15 | Como **cliente** quiero revisar mi carrito en una página propia, con espacio para mis datos | S | 3 | ✅ Sprint 2 |
 | HU-11 | Como **cliente** quiero ver el detalle ampliado de un producto | S | 3 | 📋 Sprint 2 |
 | HU-12 | Como **cliente** quiero pagar en línea con tarjeta (Webpay / Mercado Pago) | C | 8 | Backlog |
 | HU-13 | Como **dueño** quiero administrar el catálogo desde una planilla | C | 5 | Backlog |

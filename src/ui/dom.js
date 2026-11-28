@@ -74,10 +74,11 @@ export function productArt(p) {
 }
 
 let toastTimer;
-export function toast(mensaje) {
+/** Muestra un aviso breve. Opcionalmente con un enlace: { href, label }. */
+export function toast(mensaje, enlace) {
   const el = $("#toast");
-  el.textContent = mensaje;
+  el.innerHTML = `<span>${escapeHtml(mensaje)}</span>${enlace ? `<a href="${escapeHtml(enlace.href)}">${escapeHtml(enlace.label)}</a>` : ""}`;
   el.classList.add("is-visible");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2200);
+  toastTimer = setTimeout(() => el.classList.remove("is-visible"), enlace ? 3200 : 2200);
 }

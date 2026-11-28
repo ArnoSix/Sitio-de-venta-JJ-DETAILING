@@ -8,6 +8,7 @@ const KEY = "jj-detailing:carrito:v1";
 
 export function createCartRepository(storage = globalThis.localStorage) {
   return {
+    key: KEY,
     load() {
       try {
         const data = JSON.parse(storage?.getItem(KEY) ?? "null");

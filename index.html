@@ -18,7 +18,8 @@
   <link rel="preload" as="image" href="assets/img/logo-fondo-oscuro.svg" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="modulepreload" href="src/main.js">
+  <link rel="modulepreload" href="src/pages/tienda.js">
+  <link rel="modulepreload" href="src/app.js">
   <link rel="modulepreload" href="src/config/store.config.js">
   <link rel="modulepreload" href="src/data/products.js">
   <link rel="modulepreload" href="src/domain/cart.js">
@@ -29,7 +30,7 @@
   <link rel="modulepreload" href="src/services/store.js">
   <link rel="modulepreload" href="src/ui/dom.js">
   <link rel="modulepreload" href="src/ui/catalogView.js">
-  <link rel="modulepreload" href="src/ui/cartView.js">
+  <link rel="modulepreload" href="src/ui/layoutView.js">
 </head>
 <body>
   <header class="header">
@@ -42,11 +43,11 @@
         <a href="#como-comprar">Cómo comprar</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <button type="button" class="cart-btn" id="open-cart" aria-label="Abrir carrito">
+      <a href="carrito.html" class="cart-btn" id="open-cart" aria-label="Ver carrito">
         <span class="cart-btn__label">Carrito</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
         <span class="cart-btn__count" id="cart-count" hidden>0</span>
-      </button>
+      </a>
     </div>
   </header>
 
@@ -132,46 +133,7 @@
     <p class="container footer__legal">© <span data-year></span> JJ DETAILING · Precios en pesos chilenos, IVA incluido. Envíos por pagar.</p>
   </footer>
 
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="drawer" id="cart" aria-hidden="true" aria-labelledby="cart-title" data-paso="carrito">
-    <div class="drawer__head">
-      <button type="button" class="icon-btn step-datos" id="back-to-cart" aria-label="Volver al carrito">←</button>
-      <h2 id="cart-title">Tu carrito</h2>
-      <button type="button" class="icon-btn" id="close-cart" aria-label="Cerrar carrito">✕</button>
-    </div>
-    <div class="drawer__body">
-      <ul class="lines step-carrito" id="cart-lines"></ul>
-      <form class="checkout step-datos" id="checkout-form" novalidate>
-        <label class="field"><span>Nombre</span><input id="f-nombre" name="nombre" autocomplete="name" required><small data-error="nombre"></small></label>
-        <label class="field"><span>Teléfono</span><input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><small data-error="telefono"></small></label>
-        <fieldset class="field">
-          <legend>Entrega</legend>
-          <label class="radio"><input type="radio" name="entrega" value="domicilio" checked><span><strong>Envío a domicilio</strong><em id="envio-info"></em></span></label>
-          <label class="radio"><input type="radio" name="entrega" value="retiro"><span><strong>Retiro</strong><em id="retiro-detalle"></em></span></label>
-          <small data-error="entrega"></small>
-        </fieldset>
-        <div id="direccion-fields">
-          <label class="field"><span>Dirección</span><input id="f-direccion" name="direccion" autocomplete="street-address" placeholder="Calle, número, depto."><small data-error="direccion"></small></label>
-          <label class="field"><span>Comuna</span><input id="f-comuna" name="comuna" autocomplete="address-level2"><small data-error="comuna"></small></label>
-        </div>
-        <label class="field"><span>Notas (opcional)</span><textarea id="f-notas" name="notas" rows="2" placeholder="Horario, referencias…"></textarea></label>
-      </form>
-      <div class="done step-listo">
-        <div class="done__icon" aria-hidden="true">✓</div>
-        <h3>Tu pedido está listo</h3>
-        <p class="muted">Abre WhatsApp y envíanos el mensaje con el detalle. Te confirmaremos stock, pago y entrega.</p>
-        <a class="btn btn--wa btn--block" id="open-whatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
-        <button type="button" class="link" id="edit-order">Modificar mis datos</button>
-      </div>
-    </div>
-    <div class="drawer__foot">
-      <div class="totals" id="cart-totals"></div>
-      <button type="button" class="btn btn--primary btn--block step-carrito" id="to-checkout">Continuar</button>
-      <button type="submit" form="checkout-form" class="btn btn--primary btn--block step-datos">Confirmar pedido</button>
-    </div>
-  </aside>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/pages/tienda.js"></script>
 </body>
 </html>

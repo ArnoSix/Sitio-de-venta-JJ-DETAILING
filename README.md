@@ -6,7 +6,7 @@ Tienda online de **productos de limpieza automotriz**. El cliente navega el cat�
 
 - Catálogo con búsqueda (sin importar tildes), filtro por categoría y orden por precio/nombre.
 - Ofertas (% de descuento), productos destacados y control de stock (agotado / tope por stock).
-- Carrito persistente (se mantiene al recargar la página).
+- Página de carrito propia (`carrito.html`), persistente y sincronizada entre pestañas.
 - Envío a domicilio **por pagar** (empresa y valor se coordinan según el destino) o retiro sin costo.
 - Checkout con validación y mensaje de WhatsApp con el detalle del pedido.
 - Diseño responsive (celular y escritorio), accesible y sin dependencias.

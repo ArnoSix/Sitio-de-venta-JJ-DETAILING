@@ -19,7 +19,8 @@ conocen a las internas, nunca al revés. El **dominio** no sabe que existe el na
 flowchart TB
     subgraph UI["UI (src/ui)"]
         CV[catalogView]
-        KV[cartView]
+        KV[cartPageView]
+        LV[layoutView]
         DOM[dom utils]
     end
     subgraph SRV["Servicios (src/services)"]
@@ -36,7 +37,7 @@ flowchart TB
         CFG[store.config]
         PRD[products]
     end
-    MAIN[main.js · composition root] --> UI
+    MAIN[pages/*.js + app.js · composition root] --> UI
     MAIN --> SRV
     MAIN --> DOM2
     MAIN --> DATA
@@ -51,7 +52,8 @@ flowchart TB
 | Dominio | `src/domain` | Reglas de negocio puras: carrito, stock, envío, pedido, formato CLP | No |
 | Servicios | `src/services` | Estado de la app, persistencia, consultas al catálogo | Solo `cartRepository` (inyectable) |
 | UI | `src/ui` | Dibujar HTML y traducir eventos del usuario en intenciones | Sí |
-| Composition root | `src/main.js` | Crea las dependencias, define casos de uso y conecta las vistas | Sí |
+| Núcleo de aplicación | `src/app.js` | Crea el estado y la persistencia, sincroniza pestañas y expone los casos de uso (agregar, cambiar cantidad, preparar pedido…) | Sí (evento `storage`) |
+| Páginas | `src/pages/tienda.js`, `src/pages/carrito.js` | Composition root de cada página: montan sus vistas sobre el núcleo | Sí |
 
 ## 3. Patrones de diseño utilizados
 
@@ -61,7 +63,7 @@ flowchart TB
 | **Observer (Pub/Sub)** | `services/store.js` | Las vistas se suscriben al estado y se redibujan solas |
 | **Repository** | `services/cartRepository.js` | Aísla el almacenamiento (hoy `localStorage`, mañana una API) |
 | **Inyección de dependencias** | `createCartRepository(storage)`, `mount*View({...})` | Cambiar implementaciones y probar sin navegador |
-| **Composition root** | `main.js` | Un único lugar que conoce a todas las capas |
+| **Composition root** | `src/pages/*.js` + `app.js` | Cada página arma sus dependencias en un solo lugar |
 | **Configuración externa** | `store.config.js` | Cambiar reglas de negocio sin tocar código |
 
 ## 4. Flujo principal: realizar un pedido
@@ -69,33 +71,37 @@ flowchart TB
 ```mermaid
 sequenceDiagram
     actor C as Cliente
-    participant UI as cartView
-    participant M as main (caso de uso)
+    participant UI as cartPageView (carrito.html)
+    participant M as app.js (caso de uso)
     participant D as domain/order
     participant S as store
     participant W as WhatsApp
     C->>UI: Completa datos y pulsa "Enviar pedido"
-    UI->>M: onCheckout(datos)
+    UI->>M: prepararPedido(datos)
     M->>D: validateCustomer(datos)
     alt datos inválidos
         D-->>UI: errores por campo
     else datos válidos
         M->>D: buildOrder + buildWhatsAppMessage
-        M->>W: abre wa.me con el mensaje
-        M->>S: vaciar carrito
-        S-->>UI: redibujar
+        M-->>UI: URL de WhatsApp
+        UI->>W: el cliente pulsa "Abrir WhatsApp"
+        UI->>M: vaciarCarrito()
+        M->>S: carrito vacío
+        S-->>UI: "¡Gracias por tu compra!"
     end
 ```
 
 ## 5. Estructura de carpetas
 
 ```
-├── index.html               Estructura de la página
+├── index.html               Tienda (catálogo)
+├── carrito.html             Página del carrito y datos de entrega
 ├── assets/
 │   ├── css/styles.css       Estilos (tokens de diseño en :root)
 │   └── img/productos/       Fotos de productos
 ├── src/
-│   ├── main.js              Composition root + casos de uso
+│   ├── app.js               Núcleo: estado, persistencia, casos de uso
+│   ├── pages/               Punto de entrada de cada página
 │   ├── config/              Configuración de la tienda
 │   ├── data/                Catálogo de productos
 │   ├── domain/              Reglas de negocio puras
@@ -105,6 +111,12 @@ sequenceDiagram
 ├── docs/                    Arquitectura, metodología y ADR
 └── .github/workflows/ci.yml Integración continua
 ```
+
+### Páginas
+
+- **Tienda (`index.html`)**: catálogo, filtros y botón *Agregar*. El aviso ofrece un enlace *Ver carrito*.
+- **Carrito (`carrito.html`)**: productos con cantidades, datos de entrega y confirmación. Fases: compra → listo (abrir WhatsApp) → enviado.
+- El carrito vive en `localStorage` y se **sincroniza entre pestañas** con el evento `storage`: si el cliente agrega productos en la tienda con el carrito abierto en otra pestaña, ambas se actualizan.
 
 ## 6. Atributos de calidad
 
