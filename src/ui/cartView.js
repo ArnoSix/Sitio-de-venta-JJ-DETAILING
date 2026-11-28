@@ -1,7 +1,7 @@
 /**
  * UI: panel lateral con el carrito y el formulario de pedido (checkout).
  */
-import { $, escapeHtml, productIcon } from "./dom.js";
+import { $, escapeHtml, productArt } from "./dom.js";
 import { formatMoney } from "../domain/money.js";
 import { getLines, subtotal, shippingCost, countItems } from "../domain/cart.js";
 
@@ -62,7 +62,7 @@ export function mountCartView({ store, products, config, onQuantity, onRemove, o
   function line({ product: p, cantidad, total }) {
     return `
       <li class="line">
-        <div class="line__icon">${p.imagen ? `<img src="${escapeHtml(p.imagen)}" alt="">` : productIcon(p.categoria)}</div>
+        <div class="line__icon">${p.imagen ? `<img src="${escapeHtml(p.imagen)}" alt="">` : productArt(p)}</div>
         <div class="line__info">
           <p class="line__name">${escapeHtml(p.nombre)}</p>
           <p class="line__meta">${escapeHtml(p.tamano)} · ${money(p.precio)} c/u</p>

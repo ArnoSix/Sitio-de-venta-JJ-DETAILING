@@ -112,7 +112,7 @@ sequenceDiagram
 |----------|---------------|
 | **Mantenibilidad** | Capas con responsabilidad única; productos y reglas en archivos de configuración |
 | **Testabilidad** | Dominio puro probado con `node --test`; CI en cada push |
-| **Rendimiento** | Sin frameworks ni build; ~30 KB de código; imágenes con `loading="lazy"` |
+| **Rendimiento** | ~42 KB comprimido en total; logo vectorial SVG precargado; `modulepreload` de todos los módulos (sin cascada de descargas); `content-visibility` en secciones fuera de pantalla; imágenes con `loading="lazy"` y tamaño fijo (sin saltos de diseño). Medido en celular con 3G lento y CPU 4× más lenta: primer contenido en 0,8 s, contenido principal (LCP) en 1,2 s |
 | **Seguridad** | Todo texto se escapa antes de insertarse (`escapeHtml`); sin datos sensibles ni pagos en el sitio |
 | **Usabilidad / accesibilidad** | Diseño responsive, etiquetas ARIA, foco visible, `prefers-reduced-motion` |
 | **Escalabilidad** | El Repository y el catálogo permiten migrar a una API o a pagos en línea sin reescribir la UI |

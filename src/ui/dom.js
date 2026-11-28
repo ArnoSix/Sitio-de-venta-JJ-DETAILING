@@ -7,17 +7,49 @@ export function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-const ICONOS = {
-  Exterior: '<path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1.2-3.5h5.6L16 12"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/>',
-  Interior: '<path d="M7 20v-6a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v6M9 11V6a3 3 0 0 1 6 0v5M6 20h12"/>',
-  "Llantas y neumáticos": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/>',
-  Protección: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
-  Accesorios: '<path d="M4 8h16v10H4zM4 8l2-3h12l2 3M9 12h6"/>',
-};
-const ICONO_DEFAULT = '<path d="M9 3h6v3l2 2v12H7V8l2-2z"/><path d="M7 12h10"/>';
+/**
+ * Ilustración del envase cuando el producto aún no tiene foto.
+ * Tipo según categoría: atomizador, botella o paños (accesorios).
+ */
+const SPRAY = new Set(["Interior", "Llantas y neumáticos"]);
 
-export function productIcon(categoria) {
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[categoria] ?? ICONO_DEFAULT}</svg>`;
+export function productArt(p) {
+  const uid = `a${p.id.replace(/[^a-z0-9]/gi, "")}`;
+  const defs = `<defs>
+    <linearGradient id="${uid}b" x1="0" x2="1"><stop offset="0" stop-color="#2b2532"/><stop offset=".45" stop-color="#1a161f"/><stop offset="1" stop-color="#0f0d12"/></linearGradient>
+    <linearGradient id="${uid}c" x1="0" x2="1"><stop offset="0" stop-color="#e3a6f2"/><stop offset=".5" stop-color="#cb6ce6"/><stop offset="1" stop-color="#7d3a93"/></linearGradient>
+  </defs>`;
+  const sombra = '<ellipse cx="60" cy="150" rx="34" ry="4" fill="#000" opacity=".55"/>';
+  const etiqueta = (y) => `
+    <rect x="40" y="${y}" width="40" height="40" rx="2" fill="#f3eff6" fill-opacity=".04" stroke="#cb6ce6" stroke-opacity=".45" stroke-width=".6"/>
+    <text x="60" y="${y + 17}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="12" fill="#cb6ce6">JJ</text>
+    <text x="60" y="${y + 25}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="3.6" letter-spacing="1.2" fill="#f3eff6" fill-opacity=".7">DETAILING</text>
+    <text x="60" y="${y + 34}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="3.6" letter-spacing=".8" fill="#918a99">${escapeHtml(p.tamano.toUpperCase())}</text>`;
+  let cuerpo;
+  if (p.categoria === "Accesorios") {
+    cuerpo = `
+      <rect x="22" y="112" width="76" height="20" rx="4" fill="#2a2430"/>
+      <rect x="26" y="94" width="70" height="20" rx="4" fill="url(#${uid}c)" opacity=".9"/>
+      <rect x="20" y="76" width="74" height="20" rx="4" fill="#1d1922" stroke="#f3eff6" stroke-opacity=".08"/>
+      <path d="M26 86h62" stroke="#cb6ce6" stroke-opacity=".5" stroke-width=".6" stroke-dasharray="2 2"/>
+      <text x="57" y="125" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="9" fill="#cb6ce6">JJ</text>`;
+  } else if (SPRAY.has(p.categoria)) {
+    cuerpo = `
+      <path d="M48 22h26a4 4 0 0 1 4 4v4h10v6H78v4H48z" fill="#1d1922" stroke="#f3eff6" stroke-opacity=".1" stroke-width=".6"/>
+      <path d="M54 40l-4 16h8l2-16z" fill="#16131a"/>
+      <rect x="50" y="40" width="24" height="10" fill="url(#${uid}c)"/>
+      <rect x="36" y="50" width="48" height="96" rx="8" fill="url(#${uid}b)" stroke="#f3eff6" stroke-opacity=".12" stroke-width=".6"/>
+      <rect x="41" y="58" width="3" height="80" rx="1.5" fill="#fff" opacity=".07"/>
+      ${etiqueta(84)}`;
+  } else {
+    cuerpo = `
+      <rect x="48" y="20" width="24" height="16" rx="3" fill="url(#${uid}c)"/>
+      <rect x="51" y="36" width="18" height="10" fill="#1d1922"/>
+      <path d="M51 46h18l14 12v80a8 8 0 0 1-8 8H45a8 8 0 0 1-8-8V58z" fill="url(#${uid}b)" stroke="#f3eff6" stroke-opacity=".12" stroke-width=".6"/>
+      <rect x="42" y="62" width="3" height="76" rx="1.5" fill="#fff" opacity=".07"/>
+      ${etiqueta(84)}`;
+  }
+  return `<svg class="art" viewBox="0 0 120 160" role="img" aria-label="${escapeHtml(p.nombre)}">${defs}${sombra}${cuerpo}</svg>`;
 }
 
 let toastTimer;

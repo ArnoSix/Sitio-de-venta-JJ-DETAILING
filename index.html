@@ -2,29 +2,49 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>JJ DETAILING · Productos de limpieza automotriz</title>
-  <meta name="description" content="Tienda de productos profesionales de limpieza y detailing automotriz. Pide por WhatsApp con envío a domicilio o retiro.">
-  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="Productos profesionales de detailing y limpieza automotriz. Pide por WhatsApp con envío a domicilio o retiro.">
+  <meta name="theme-color" content="#09080b">
+  <meta property="og:title" content="JJ DETAILING">
+  <meta property="og:description" content="Productos profesionales de detailing automotriz.">
   <meta property="og:image" content="assets/img/logo-fondo-claro.png">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/logo-fondo-oscuro.png">
+
+  <!-- Rendimiento: conexiones y recursos críticos antes de que se pidan -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/logo-fondo-oscuro.svg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="modulepreload" href="src/main.js">
+  <link rel="modulepreload" href="src/config/store.config.js">
+  <link rel="modulepreload" href="src/data/products.js">
+  <link rel="modulepreload" href="src/domain/cart.js">
+  <link rel="modulepreload" href="src/domain/money.js">
+  <link rel="modulepreload" href="src/domain/order.js">
+  <link rel="modulepreload" href="src/services/catalogService.js">
+  <link rel="modulepreload" href="src/services/cartRepository.js">
+  <link rel="modulepreload" href="src/services/store.js">
+  <link rel="modulepreload" href="src/ui/dom.js">
+  <link rel="modulepreload" href="src/ui/catalogView.js">
+  <link rel="modulepreload" href="src/ui/cartView.js">
 </head>
 <body>
   <header class="header">
     <div class="container header__inner">
-      <a href="#" class="logo"><img src="assets/img/logo-fondo-oscuro.png" alt="JJ DETAILING Car Wash" width="68" height="52"></a>
+      <a href="#" class="logo">
+        <img src="assets/img/logo-fondo-oscuro.svg" alt="JJ DETAILING Car Wash" width="63" height="48" fetchpriority="high">
+      </a>
       <nav class="nav" aria-label="Principal">
-        <a href="#productos">Productos</a>
+        <a href="#productos">Colección</a>
         <a href="#como-comprar">Cómo comprar</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <button type="button" class="cart-btn" id="open-cart" aria-label="Abrir carrito">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span class="cart-btn__label">Carrito</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
         <span class="cart-btn__count" id="cart-count" hidden>0</span>
       </button>
     </div>
@@ -32,52 +52,67 @@
 
   <main>
     <section class="hero">
-      <div class="container hero__grid"><div class="hero__inner">
-        <p class="eyebrow">Detailing profesional en casa</p>
-        <h1>Tu auto con brillo de <span class="accent">showroom</span></h1>
-        <p class="hero__lead">Shampoos, ceras, selladores, microfibras y más. Arma tu carrito y envíanos el pedido por WhatsApp. Despachamos a domicilio o puedes retirar.</p>
-        <div class="hero__cta">
-          <a href="#productos" class="btn btn--primary">Ver productos</a>
-          <a data-whatsapp href="#" target="_blank" rel="noopener" class="btn btn--ghost">Consultar por WhatsApp</a>
+      <div class="container hero__grid">
+        <div class="hero__inner">
+          <p class="eyebrow">Detailing profesional · Chile</p>
+          <h1>El brillo de un auto <em>de exhibición</em>, en tu garaje.</h1>
+          <p class="hero__lead">Productos seleccionados para lavar, descontaminar y proteger tu auto con resultados de taller. Pide en minutos por WhatsApp.</p>
+          <div class="hero__cta">
+            <a href="#productos" class="btn btn--primary">Ver colección</a>
+            <a data-whatsapp href="#" target="_blank" rel="noopener" class="btn btn--ghost">Asesoría por WhatsApp</a>
+          </div>
         </div>
+        <img class="hero__logo" src="assets/img/logo-fondo-oscuro.svg" alt="" width="440" height="336" fetchpriority="high">
       </div>
-      <img class="hero__logo" src="assets/img/logo-fondo-oscuro.png" alt="" width="316" height="242"></div>
+      <div class="container">
+        <ul class="perks">
+          <li><strong>Envío a domicilio</strong><span id="perk-envio">Despacho en tu comuna</span></li>
+          <li><strong>Retiro sin costo</strong><span>Coordinado por WhatsApp</span></li>
+          <li><strong>Calidad profesional</strong><span>Los mismos productos del taller</span></li>
+        </ul>
+      </div>
     </section>
 
     <section class="section" id="productos">
       <div class="container">
         <div class="section__head">
-          <h2>Productos</h2>
-          <p class="muted" id="result-count"></p>
+          <div>
+            <p class="eyebrow">La colección</p>
+            <h2>Productos</h2>
+          </div>
+          <p class="muted count" id="result-count"></p>
         </div>
         <div class="toolbar">
-          <label class="search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <span class="sr-only">Buscar productos</span>
-            <input type="search" id="search" placeholder="Buscar: cera, shampoo, microfibra…" autocomplete="off">
-          </label>
-          <label class="select">
-            <span class="sr-only">Ordenar</span>
-            <select id="sort">
-              <option value="destacados">Destacados</option>
-              <option value="precio-asc">Menor precio</option>
-              <option value="precio-desc">Mayor precio</option>
-              <option value="nombre">Nombre A–Z</option>
-            </select>
-          </label>
+          <div class="chips" id="category-chips" role="toolbar" aria-label="Categorías"></div>
+          <div class="toolbar__right">
+            <label class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <span class="sr-only">Buscar productos</span>
+              <input type="search" id="search" placeholder="Buscar" autocomplete="off">
+            </label>
+            <label class="select">
+              <span class="sr-only">Ordenar</span>
+              <select id="sort">
+                <option value="destacados">Destacados</option>
+                <option value="precio-asc">Menor precio</option>
+                <option value="precio-desc">Mayor precio</option>
+                <option value="nombre">Nombre A–Z</option>
+              </select>
+            </label>
+          </div>
         </div>
-        <div class="chips" id="category-chips" role="toolbar" aria-label="Categorías"></div>
         <div class="grid" id="product-grid" aria-live="polite"></div>
       </div>
     </section>
 
     <section class="section section--alt" id="como-comprar">
       <div class="container">
+        <p class="eyebrow">Simple y directo</p>
         <h2>Cómo comprar</h2>
         <ol class="steps">
-          <li><span>1</span><h3>Elige tus productos</h3><p>Agrégalos al carrito y ajusta las cantidades.</p></li>
-          <li><span>2</span><h3>Completa tus datos</h3><p>Indica si quieres envío a domicilio o retiro.</p></li>
-          <li><span>3</span><h3>Envía por WhatsApp</h3><p>Te llega el pedido listo; confirmamos stock y forma de pago.</p></li>
+          <li><span>I</span><h3>Elige tus productos</h3><p>Agrégalos al carrito y ajusta las cantidades.</p></li>
+          <li><span>II</span><h3>Completa tus datos</h3><p>Indica si prefieres envío a domicilio o retiro.</p></li>
+          <li><span>III</span><h3>Confirma por WhatsApp</h3><p>Recibimos tu pedido y coordinamos el pago y la entrega.</p></li>
         </ol>
       </div>
     </section>
@@ -85,16 +120,16 @@
 
   <footer class="footer" id="contacto">
     <div class="container footer__inner">
-      <div>
-        <a href="#" class="logo"><img src="assets/img/logo-fondo-oscuro.png" alt="JJ DETAILING Car Wash" width="125" height="96" loading="lazy"></a>
-        <p class="muted">Productos profesionales de limpieza automotriz.</p>
-      </div>
-      <div class="footer__links">
+      <a href="#" class="logo logo--footer">
+        <img src="assets/img/logo-fondo-oscuro.svg" alt="JJ DETAILING Car Wash" width="125" height="96" loading="lazy">
+      </a>
+      <div class="footer__col">
+        <p class="eyebrow">Contacto</p>
         <a data-whatsapp href="#" target="_blank" rel="noopener">WhatsApp +56 9 6195 8436</a>
         <div id="social" class="footer__social"></div>
       </div>
     </div>
-    <p class="container footer__legal muted">© <span data-year></span> JJ DETAILING. Precios en pesos chilenos, IVA incluido.</p>
+    <p class="container footer__legal">© <span data-year></span> JJ DETAILING · Precios en pesos chilenos, IVA incluido.</p>
   </footer>
 
   <div class="backdrop" id="backdrop"></div>
@@ -107,8 +142,8 @@
     <div class="drawer__body">
       <ul class="lines step-carrito" id="cart-lines"></ul>
       <form class="checkout step-datos" id="checkout-form" novalidate>
-        <label class="field"><span>Nombre</span><input name="nombre" autocomplete="name" required><small data-error="nombre"></small></label>
-        <label class="field"><span>Teléfono</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><small data-error="telefono"></small></label>
+        <label class="field"><span>Nombre</span><input id="f-nombre" name="nombre" autocomplete="name" required><small data-error="nombre"></small></label>
+        <label class="field"><span>Teléfono</span><input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><small data-error="telefono"></small></label>
         <fieldset class="field">
           <legend>Entrega</legend>
           <label class="radio"><input type="radio" name="entrega" value="domicilio" checked><span><strong>Envío a domicilio</strong><em id="envio-info"></em></span></label>
@@ -116,15 +151,15 @@
           <small data-error="entrega"></small>
         </fieldset>
         <div id="direccion-fields">
-          <label class="field"><span>Dirección</span><input name="direccion" autocomplete="street-address" placeholder="Calle, número, depto."><small data-error="direccion"></small></label>
-          <label class="field"><span>Comuna</span><input name="comuna" autocomplete="address-level2"><small data-error="comuna"></small></label>
+          <label class="field"><span>Dirección</span><input id="f-direccion" name="direccion" autocomplete="street-address" placeholder="Calle, número, depto."><small data-error="direccion"></small></label>
+          <label class="field"><span>Comuna</span><input id="f-comuna" name="comuna" autocomplete="address-level2"><small data-error="comuna"></small></label>
         </div>
-        <label class="field"><span>Notas (opcional)</span><textarea name="notas" rows="2" placeholder="Horario, referencias…"></textarea></label>
+        <label class="field"><span>Notas (opcional)</span><textarea id="f-notas" name="notas" rows="2" placeholder="Horario, referencias…"></textarea></label>
       </form>
       <div class="done step-listo">
         <div class="done__icon" aria-hidden="true">✓</div>
         <h3>Tu pedido está listo</h3>
-        <p class="muted">Pulsa el botón para abrir WhatsApp con el detalle de tu pedido y envíanos el mensaje. Te confirmaremos stock, pago y entrega.</p>
+        <p class="muted">Abre WhatsApp y envíanos el mensaje con el detalle. Te confirmaremos stock, pago y entrega.</p>
         <a class="btn btn--wa btn--block" id="open-whatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
         <button type="button" class="link" id="edit-order">Modificar mis datos</button>
       </div>
@@ -132,7 +167,7 @@
     <div class="drawer__foot">
       <div class="totals" id="cart-totals"></div>
       <button type="button" class="btn btn--primary btn--block step-carrito" id="to-checkout">Continuar</button>
-      <button type="submit" form="checkout-form" class="btn btn--wa btn--block step-datos">Confirmar pedido</button>
+      <button type="submit" form="checkout-form" class="btn btn--primary btn--block step-datos">Confirmar pedido</button>
     </div>
   </aside>
 

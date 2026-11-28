@@ -13,6 +13,7 @@ import { createStore } from "./services/store.js";
 import { mountCatalogView } from "./ui/catalogView.js";
 import { mountCartView } from "./ui/cartView.js";
 import { $, toast } from "./ui/dom.js";
+import { formatMoney } from "./domain/money.js";
 
 const repo = createCartRepository();
 const store = createStore({
@@ -79,6 +80,10 @@ mountCartView({
 // Datos de contacto en la página
 const waLink = whatsappUrl(config.whatsapp, `¡Hola ${config.nombre}! Tengo una consulta sobre sus productos.`);
 document.querySelectorAll("[data-whatsapp]").forEach((a) => (a.href = waLink));
+const { domicilio } = config.entrega;
+$("#perk-envio").textContent = domicilio.gratisDesde > 0
+  ? `Gratis en compras sobre ${formatMoney(domicilio.gratisDesde, config)}`
+  : "Despacho en tu comuna";
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 const redes = Object.entries(config.redes).filter(([, url]) => url);
 $("#social").innerHTML = redes.map(([red, url]) => `<a href="${url}" target="_blank" rel="noopener">${red[0].toUpperCase() + red.slice(1)}</a>`).join("");

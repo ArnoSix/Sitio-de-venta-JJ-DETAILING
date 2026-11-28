@@ -2,7 +2,7 @@
  * UI: vista del catálogo (filtros + grilla de productos).
  * Solo dibuja y emite intenciones; la lógica vive en dominio/servicios.
  */
-import { $, escapeHtml, productIcon } from "./dom.js";
+import { $, escapeHtml, productArt } from "./dom.js";
 import { formatMoney } from "../domain/money.js";
 import { getCategories, queryProducts } from "../services/catalogService.js";
 
@@ -35,28 +35,28 @@ export function mountCatalogView({ store, products, config, onAdd }) {
     const agotado = p.stock <= 0;
     const oferta = p.precioAntes && p.precioAntes > p.precio;
     const media = p.imagen
-      ? `<img src="${escapeHtml(p.imagen)}" alt="${escapeHtml(p.nombre)}" loading="lazy">`
-      : `<div class="card__icon">${productIcon(p.categoria)}</div>`;
+      ? `<img src="${escapeHtml(p.imagen)}" alt="${escapeHtml(p.nombre)}" loading="lazy" decoding="async" width="400" height="500">`
+      : `<div class="card__art">${productArt(p)}</div>`;
     const badge = agotado
       ? '<span class="badge badge--muted">Agotado</span>'
       : oferta
-        ? `<span class="badge badge--sale">-${Math.round((1 - p.precio / p.precioAntes) * 100)}%</span>`
+        ? `<span class="badge badge--sale">Oferta −${Math.round((1 - p.precio / p.precioAntes) * 100)}%</span>`
         : p.destacado
           ? '<span class="badge">Destacado</span>'
           : "";
     return `
       <article class="card${agotado ? " is-out" : ""}">
-        <div class="card__media">${media}${badge}</div>
+        <div class="card__media">
+          ${media}${badge}
+          <button type="button" class="btn btn--primary card__add" data-add="${escapeHtml(p.id)}" ${agotado ? "disabled" : ""} aria-label="Agregar ${escapeHtml(p.nombre)} al carrito">
+            ${agotado ? "Sin stock" : "Agregar"}
+          </button>
+        </div>
         <div class="card__body">
           <p class="card__cat">${escapeHtml(p.categoria)} · ${escapeHtml(p.tamano)}</p>
           <h3 class="card__title">${escapeHtml(p.nombre)}</h3>
           <p class="card__desc">${escapeHtml(p.descripcion)}</p>
-          <div class="card__foot">
-            <p class="price">${money(p.precio)}${oferta ? ` <s>${money(p.precioAntes)}</s>` : ""}</p>
-            <button type="button" class="btn btn--primary btn--sm" data-add="${escapeHtml(p.id)}" ${agotado ? "disabled" : ""}>
-              ${agotado ? "Sin stock" : "Agregar"}
-            </button>
-          </div>
+          <p class="price">${money(p.precio)}${oferta ? ` <s>${money(p.precioAntes)}</s>` : ""}</p>
         </div>
       </article>`;
   }
