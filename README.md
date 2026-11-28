@@ -18,7 +18,7 @@ Tienda online de **productos de limpieza automotriz**. El cliente navega el cat�
 | Agregar / cambiar productos y precios   | `src/data/products.js`          |
 | Cambiar WhatsApp, textos de entrega, redes | `src/config/store.config.js`    |
 | Cambiar el logo                         | reemplaza `assets/img/logo-fondo-oscuro.svg` (sitio) y `logo-fondo-claro.svg` (fondos blancos); los `.png` se usan al compartir el enlace |
-| Poner fotos de productos                | sube la foto (vertical 4:5, ideal 800×1000 en .webp o .jpg) a `assets/img/productos/` y escribe su ruta en `imagen`. Sin foto se muestra una ilustración del envase con tu marca |
+| Poner fotos de productos                | usa `tools/fotos/procesar_foto.py` (quita el fondo con IA y la deja en el estudio oscuro de la marca) y escribe la ruta en `imagen`. Sin foto se muestra una ilustración del envase |
 
 > El catálogo se cargó desde la planilla *Productos punto de venta*. El costo de compra **no** se publica: solo precio de venta y stock.
 

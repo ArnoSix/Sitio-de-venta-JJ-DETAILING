@@ -17,7 +17,6 @@
   --muted: #918a99;
   --accent: #cb6ce6;
   --accent-soft: rgba(203, 108, 230, .12);
-  --studio: #efedf1;
   --sale: #e8a0b4;
   --wa: #25d366;
   --error: #ff8a9b;
@@ -121,11 +120,8 @@ em { font-style: italic; color: var(--accent); }
 .card__visual { position: relative; }
 .card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: radial-gradient(120% 80% at 50% 30%, #221d29, var(--surface) 70%); display: grid; place-items: center; }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-/* Fotos de producto con fondo blanco: tarjeta clara tipo estudio fotográfico */
-.card__media--photo { background: var(--studio); }
-.card__media--photo img { object-fit: contain; mix-blend-mode: multiply; }
-.card__media--photo .badge { background: rgba(9, 8, 11, .82); border-color: transparent; }
-.card__media--photo .badge--sale { color: var(--sale); }
+/* Las fotos ya traen el fondo de estudio oscuro (ver tools/fotos) */
+.card__media--photo { background: #141117; }
 .card__art { width: 62%; transition: transform .8s var(--ease); }
 .card__art svg { width: 100%; height: auto; display: block; }
 .card:hover .card__media img, .card:hover .card__art { transform: scale(1.05); }
@@ -180,8 +176,6 @@ em { font-style: italic; color: var(--accent); }
 .line__icon { width: 64px; height: 80px; border-radius: var(--radius); background: var(--surface-2); display: grid; place-items: center; color: var(--accent); overflow: hidden; }
 .line__icon svg { width: 52px; height: auto; }
 .line__icon img { width: 100%; height: 100%; object-fit: cover; }
-.line__icon--photo { background: var(--studio); }
-.line__icon--photo img { object-fit: contain; mix-blend-mode: multiply; }
 .line__info { min-width: 0; }
 .line__name { margin: 0; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.2; }
 .line__meta { margin: 2px 0 10px; color: var(--muted); font-size: .76rem; }
