@@ -5,7 +5,7 @@ import { $, escapeHtml, productIcon } from "./dom.js";
 import { formatMoney } from "../domain/money.js";
 import { getLines, subtotal, shippingCost, countItems } from "../domain/cart.js";
 
-export function mountCartView({ store, products, config, onQuantity, onRemove, onCheckout }) {
+export function mountCartView({ store, products, config, onQuantity, onRemove, onCheckout, onFinish }) {
   const drawer = $("#cart");
   const backdrop = $("#backdrop");
   const lista = $("#cart-lines");
@@ -28,6 +28,9 @@ export function mountCartView({ store, products, config, onQuantity, onRemove, o
   document.addEventListener("keydown", (e) => e.key === "Escape" && abrir(false));
   $("#to-checkout").addEventListener("click", () => store.setState({ paso: "datos" }));
   $("#back-to-cart").addEventListener("click", () => store.setState({ paso: "carrito" }));
+
+  $("#open-whatsapp").addEventListener("click", () => setTimeout(onFinish, 300));
+  $("#edit-order").addEventListener("click", () => store.setState({ paso: "datos" }));
 
   form.addEventListener("change", (e) => {
     if (e.target.name === "entrega") store.setState({ entrega: e.target.value });
@@ -90,7 +93,8 @@ export function mountCartView({ store, products, config, onQuantity, onRemove, o
     const vacio = lines.length === 0;
     const paso = vacio ? "carrito" : s.paso;
     drawer.dataset.paso = paso;
-    $("#cart-title").textContent = paso === "datos" ? "Tus datos" : "Tu carrito";
+    $("#cart-title").textContent = { carrito: "Tu carrito", datos: "Tus datos", listo: "Pedido listo" }[paso];
+    if (s.pedidoUrl) $("#open-whatsapp").href = s.pedidoUrl;
 
     lista.innerHTML = vacio
       ? '<li class="empty">Tu carrito está vacío.<br>Agrega productos para hacer tu pedido.</li>'
@@ -99,7 +103,7 @@ export function mountCartView({ store, products, config, onQuantity, onRemove, o
     const sub = subtotal(lines);
     const envio = shippingCost(sub, s.entrega, config.entrega);
     const falta = domicilio.gratisDesde - sub;
-    totales.hidden = vacio;
+    totales.hidden = vacio || paso === "listo";
     totales.innerHTML = `
       <div class="row"><span>Subtotal</span><span>${money(sub)}</span></div>
       <div class="row"><span>Envío</span><span>${s.entrega === "retiro" ? "Retiro sin costo" : envio === 0 ? "Gratis" : money(envio)}</span></div>

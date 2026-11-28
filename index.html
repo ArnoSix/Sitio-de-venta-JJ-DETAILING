@@ -118,11 +118,18 @@
         </div>
         <label class="field"><span>Notas (opcional)</span><textarea name="notas" rows="2" placeholder="Horario, referencias…"></textarea></label>
       </form>
+      <div class="done step-listo">
+        <div class="done__icon" aria-hidden="true">✓</div>
+        <h3>Tu pedido está listo</h3>
+        <p class="muted">Pulsa el botón para abrir WhatsApp con el detalle de tu pedido y envíanos el mensaje. Te confirmaremos stock, pago y entrega.</p>
+        <a class="btn btn--wa btn--block" id="open-whatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <button type="button" class="link" id="edit-order">Modificar mis datos</button>
+      </div>
     </div>
     <div class="drawer__foot">
       <div class="totals" id="cart-totals"></div>
       <button type="button" class="btn btn--primary btn--block step-carrito" id="to-checkout">Continuar</button>
-      <button type="submit" form="checkout-form" class="btn btn--wa btn--block step-datos">Enviar pedido por WhatsApp</button>
+      <button type="submit" form="checkout-form" class="btn btn--wa btn--block step-datos">Confirmar pedido</button>
     </div>
   </aside>
 

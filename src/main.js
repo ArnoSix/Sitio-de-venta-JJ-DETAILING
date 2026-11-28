@@ -20,6 +20,7 @@ const store = createStore({
   filtros: { texto: "", categoria: "Todas", orden: "destacados" },
   carritoAbierto: false,
   paso: "carrito",
+  pedidoUrl: null,
   entrega: config.entrega.domicilio.activo ? "domicilio" : "retiro",
 });
 
@@ -54,10 +55,13 @@ function enviarPedido(datos) {
   if (!valido) return errores;
   const lines = getLines(store.getState().cart, products);
   const pedido = buildOrder(lines, datos, config);
-  window.open(whatsappUrl(config.whatsapp, buildWhatsAppMessage(pedido, config)), "_blank", "noopener");
-  store.setState({ cart: clearCart(), paso: "carrito", carritoAbierto: false, entrega: "domicilio" });
-  toast("¡Pedido listo! Termina de enviarlo en WhatsApp.");
+  store.setState({ paso: "listo", pedidoUrl: whatsappUrl(config.whatsapp, buildWhatsAppMessage(pedido, config)) });
   return null;
+}
+
+function finalizarPedido() {
+  store.setState({ cart: clearCart(), paso: "carrito", pedidoUrl: null, carritoAbierto: false, entrega: "domicilio" });
+  toast("¡Gracias! Te responderemos por WhatsApp.");
 }
 
 // Montaje de vistas
@@ -69,6 +73,7 @@ mountCartView({
   onQuantity: cambiarCantidad,
   onRemove: (id) => updateCart((c) => removeItem(c, id)),
   onCheckout: enviarPedido,
+  onFinish: finalizarPedido,
 });
 
 // Datos de contacto en la página
