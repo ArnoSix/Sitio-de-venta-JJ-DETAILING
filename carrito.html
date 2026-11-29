@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tu carrito · JJ DETAILING</title>
+  <meta name="description" content="Revisa tu pedido y envíalo por WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#09080b">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-fondo-oscuro.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="modulepreload" href="src/pages/carrito.js">
+  <link rel="modulepreload" href="src/app.js">
+  <link rel="modulepreload" href="src/config/backend.js">
+  <link rel="modulepreload" href="src/services/catalogSource.js">
+  <link rel="modulepreload" href="src/services/supabaseRest.js">
+  <link rel="modulepreload" href="src/services/pagoService.js">
+  <link rel="modulepreload" href="src/config/store.config.js">
+  <link rel="modulepreload" href="src/data/products.js">
+  <link rel="modulepreload" href="src/domain/cart.js">
+  <link rel="modulepreload" href="src/domain/money.js">
+  <link rel="modulepreload" href="src/domain/order.js">
+  <link rel="modulepreload" href="src/services/catalogService.js">
+  <link rel="modulepreload" href="src/services/cartRepository.js">
+  <link rel="modulepreload" href="src/services/store.js">
+  <link rel="modulepreload" href="src/ui/dom.js">
+  <link rel="modulepreload" href="src/ui/cartPageView.js">
+  <link rel="modulepreload" href="src/ui/layoutView.js">
+</head>
+<body class="page-cart" data-fase="compra">
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img src="assets/img/logo-fondo-oscuro.svg" alt="JJ DETAILING Car Wash, volver a la tienda" width="63" height="48">
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html#productos">Colección</a>
+        <a href="index.html#como-comprar">Cómo comprar</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="carrito.html" class="cart-btn is-current" id="open-cart" aria-current="page" aria-label="Ver carrito">
+        <span class="cart-btn__label">Carrito</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-btn__count" id="cart-count" hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="cart-page">
+    <div class="container">
+      <a href="index.html#productos" class="back-link">← Seguir comprando</a>
+
+      <!-- Fase: compra -->
+      <section class="fase fase--compra" aria-labelledby="cart-title">
+        <div class="cart-page__head">
+          <div>
+            <p class="eyebrow">Tu pedido</p>
+            <h1 id="cart-title">Carrito</h1>
+          </div>
+          <p class="count" id="cart-count-text"></p>
+        </div>
+
+        <div class="cart-layout">
+          <ul class="clines" id="cart-lines"></ul>
+
+          <aside class="summary" aria-label="Resumen y datos de entrega">
+            <form id="checkout-form" class="checkout" novalidate>
+              <h2 class="summary__title">Datos de entrega</h2>
+              <label class="field"><span>Nombre</span><input id="f-nombre" name="nombre" autocomplete="name" required><small data-error="nombre"></small></label>
+              <label class="field"><span>Teléfono</span><input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><small data-error="telefono"></small></label>
+              <fieldset class="field">
+                <legend>Entrega</legend>
+                <label class="radio"><input type="radio" name="entrega" value="domicilio" checked><span><strong>Envío a domicilio</strong><em id="envio-info"></em></span></label>
+                <label class="radio"><input type="radio" name="entrega" value="retiro"><span><strong>Retiro</strong><em id="retiro-detalle"></em></span></label>
+                <small data-error="entrega"></small>
+              </fieldset>
+              <div id="direccion-fields">
+                <label class="field"><span>Dirección</span><input id="f-direccion" name="direccion" autocomplete="street-address" placeholder="Calle, número, depto."><small data-error="direccion"></small></label>
+                <label class="field"><span>Comuna</span><input id="f-comuna" name="comuna" autocomplete="address-level2"><small data-error="comuna"></small></label>
+              </div>
+              <label class="field"><span>Notas (opcional)</span><textarea id="f-notas" name="notas" rows="2" placeholder="Horario, referencias…"></textarea></label>
+
+              <div class="summary__total">
+                <div class="row row--total"><span>Total productos</span><span id="summary-total"></span></div>
+                <p class="hint" id="summary-hint"></p>
+              </div>
+              <div class="medio-pago solo-getnet">
+                <span class="medio-pago__logo"><img src="assets/img/getnet.svg" alt="Getnet" width="72" height="36"></span>
+                <div>
+                  <p class="medio-pago__titulo">Tarjeta de crédito, débito o prepago.</p>
+                  <p class="medio-pago__texto">Paga seguro todo lo que necesitas con Getnet utilizando tus tarjetas de crédito, débito y prepago, de todos los emisores nacionales e internacionales.</p>
+                </div>
+              </div>
+              <p class="form-error" id="checkout-error" role="alert"></p>
+              <button type="submit" class="btn btn--primary btn--block">Confirmar pedido</button>
+              <p class="summary__note solo-getnet">Pagarás en la página segura de Getnet. Después te contactamos por WhatsApp para coordinar el envío.</p>
+              <p class="summary__note solo-whatsapp">Al confirmar te llevamos a WhatsApp con el detalle de tu pedido.</p>
+            </form>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Fase: vacío -->
+      <section class="fase fase--vacio state">
+        <p class="eyebrow">Tu pedido</p>
+        <h1>Tu carrito está vacío</h1>
+        <p class="muted">Explora la colección y agrega los productos que necesitas.</p>
+        <a href="index.html#productos" class="btn btn--primary">Ver colección</a>
+      </section>
+
+      <!-- Fase: listo -->
+      <section class="fase fase--listo state">
+        <div class="done__icon" aria-hidden="true">✓</div>
+        <h1>Tu pedido está listo</h1>
+        <p class="muted">Abre WhatsApp y envíanos el mensaje con el detalle. Te confirmaremos stock, forma de pago y la empresa y valor del envío.</p>
+        <a class="btn btn--wa" id="open-whatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <button type="button" class="link" id="edit-order">Modificar mi pedido</button>
+      </section>
+
+      <!-- Fase: enviado -->
+      <section class="fase fase--enviado state">
+        <div class="done__icon" aria-hidden="true">✓</div>
+        <h1>¡Gracias por tu compra!</h1>
+        <p class="muted">Cuando recibamos tu mensaje en WhatsApp te responderemos para coordinar el pago y la entrega.</p>
+        <a href="index.html" class="btn btn--primary">Volver a la tienda</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="container footer__inner">
+      <a href="index.html" class="logo logo--footer">
+        <img src="assets/img/logo-fondo-oscuro.svg" alt="JJ DETAILING Car Wash" width="125" height="96" loading="lazy">
+      </a>
+      <div class="footer__col">
+        <p class="eyebrow">Contacto</p>
+        <a data-whatsapp href="#" target="_blank" rel="noopener">WhatsApp +56 9 6195 8436</a>
+        <div id="social" class="footer__social"></div>
+      </div>
+    </div>
+    <p class="container footer__legal">© <span data-year></span> JJ DETAILING · Precios en pesos chilenos, IVA incluido. Envíos por pagar.</p>
+  </footer>
+
+  <script type="module" src="src/pages/carrito.js"></script>
+</body>
+</html>
