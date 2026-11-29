@@ -18,6 +18,7 @@
   <link rel="modulepreload" href="src/config/backend.js">
   <link rel="modulepreload" href="src/services/catalogSource.js">
   <link rel="modulepreload" href="src/services/supabaseRest.js">
+  <link rel="modulepreload" href="src/services/pagoService.js">
   <link rel="modulepreload" href="src/config/store.config.js">
   <link rel="modulepreload" href="src/data/products.js">
   <link rel="modulepreload" href="src/domain/cart.js">
@@ -87,9 +88,17 @@
                 <div class="row row--total"><span>Total productos</span><span id="summary-total"></span></div>
                 <p class="hint" id="summary-hint"></p>
               </div>
+              <div class="medio-pago solo-getnet">
+                <span class="medio-pago__logo"><img src="assets/img/getnet.svg" alt="Getnet" width="72" height="36"></span>
+                <div>
+                  <p class="medio-pago__titulo">Tarjeta de crédito, débito o prepago.</p>
+                  <p class="medio-pago__texto">Paga seguro todo lo que necesitas con Getnet utilizando tus tarjetas de crédito, débito y prepago, de todos los emisores nacionales e internacionales.</p>
+                </div>
+              </div>
               <p class="form-error" id="checkout-error" role="alert"></p>
               <button type="submit" class="btn btn--primary btn--block">Confirmar pedido</button>
-              <p class="summary__note">Al confirmar te llevamos a WhatsApp con el detalle de tu pedido.</p>
+              <p class="summary__note solo-getnet">Pagarás en la página segura de Getnet. Después te contactamos por WhatsApp para coordinar el envío.</p>
+              <p class="summary__note solo-whatsapp">Al confirmar te llevamos a WhatsApp con el detalle de tu pedido.</p>
             </form>
           </aside>
         </div>

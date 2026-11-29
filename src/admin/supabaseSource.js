@@ -16,6 +16,7 @@ const pedidoDesdeFila = (f) => ({
   formaPago: f.forma_pago, empresaEnvio: f.empresa_envio, costoEnvio: f.costo_envio,
   seguimiento: f.seguimiento, notasInternas: f.notas_internas,
   stockDescontado: f.stock_descontado, pagadoEn: f.pagado_en,
+  pagoEstado: f.pago_estado, getnetRequestId: f.getnet_request_id, getnet: f.getnet_detalle ?? null,
   items: (f.pedido_items ?? []).map((i) => ({ productoId: i.producto_id, nombre: i.nombre, tamano: i.tamano, precio: i.precio, costo: i.costo, cantidad: i.cantidad })),
 });
 

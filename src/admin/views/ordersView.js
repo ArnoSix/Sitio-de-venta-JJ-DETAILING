@@ -4,7 +4,7 @@
 import { ESTADOS, etiquetaEstado } from "../../domain/orderStatus.js";
 import { costoPedido } from "../../domain/reports.js";
 import { $ } from "../../ui/dom.js";
-import { money, esc, fecha, pill, waCliente, entero } from "../util.js";
+import { money, esc, fecha, pill, pillPago, waCliente, entero } from "../util.js";
 
 const FORMAS_PAGO = ["Transferencia", "Efectivo", "Débito", "Crédito", "Otro"];
 const EMPRESAS = ["Starken", "Chilexpress", "Blue Express", "Correos de Chile", "Envío propio"];
@@ -66,7 +66,7 @@ export function mountOrders(root, ctx) {
           <td><strong>${esc(p.clienteNombre)}</strong><span class="sub">${p.items.reduce((n, i) => n + i.cantidad, 0)} productos</span></td>
           <td>${p.entrega === "retiro" ? "Retiro" : esc(p.comuna ?? "Domicilio")}</td>
           <td class="num">${money(p.total)}</td>
-          <td>${pill(p.estado)}</td>
+          <td><span class="pills">${pill(p.estado)}${pillPago(p)}</span></td>
         </tr>`).join("")
       : `<tr><td colspan="6" class="empty">No hay pedidos ${filtro === "todos" ? "todavía" : "en este filtro"}.</td></tr>`;
     if (dlg.open && dlg.dataset.id) pintarDetalle(Number(dlg.dataset.id));
@@ -93,6 +93,15 @@ export function mountOrders(root, ctx) {
           <button type="button" class="estado-btn estado-btn--cancel${p.estado === "cancelado" ? " is-active" : ""}" data-estado="cancelado">Cancelar</button>
         </div>
         <p class="muted small">${p.stockDescontado ? "El stock de este pedido ya fue descontado." : "El stock se descuenta al marcarlo como Pagado."}</p>
+        ${p.getnetRequestId ? `
+        <div class="pago-getnet">
+          <img src="assets/img/getnet.svg" alt="Getnet" width="60" height="30">
+          <div>
+            <p>${pillPago(p)}</p>
+            <p class="muted small">Sesión ${esc(p.getnetRequestId)}${p.getnet?.autorizacion ? ` · Autorización ${esc(p.getnet.autorizacion)}` : ""}${p.getnet?.referenciaInterna ? ` · Ref. Getnet ${esc(p.getnet.referenciaInterna)}` : ""}${p.getnet?.medio ? ` · ${esc(p.getnet.medio)}` : ""}${p.getnet?.cuotas ? ` · ${esc(p.getnet.cuotas)} cuotas` : ""}</p>
+            ${p.pagoEstado === "aprobado" ? '<p class="muted small">Para anular el cargo usa el Panel Pagos Web de Getnet.</p>' : ""}
+          </div>
+        </div>` : ""}
 
         <div class="detalle-grid">
           <section>

@@ -74,8 +74,21 @@ create table if not exists public.pedidos (
   notas_internas   text,
   stock_descontado boolean not null default false,
   pagado_en        timestamptz,
-  actualizado      timestamptz not null default now()
+  actualizado      timestamptz not null default now(),
+  -- Pago en línea (Getnet Web Checkout)
+  token            uuid not null default gen_random_uuid(), -- permite al cliente ver el resultado de SU pago
+  pago_estado      text not null default 'pendiente' check (pago_estado in ('pendiente', 'aprobado', 'rechazado')),
+  getnet_request_id text,
+  getnet_detalle   jsonb,
+  pago_actualizado timestamptz
 );
+-- Para bases creadas antes de integrar Getnet
+alter table public.pedidos add column if not exists token uuid not null default gen_random_uuid();
+alter table public.pedidos add column if not exists pago_estado text not null default 'pendiente';
+alter table public.pedidos add column if not exists getnet_request_id text;
+alter table public.pedidos add column if not exists getnet_detalle jsonb;
+alter table public.pedidos add column if not exists pago_actualizado timestamptz;
+create index if not exists pedidos_getnet_idx on public.pedidos (getnet_request_id);
 
 create table if not exists public.pedido_items (
   pedido_id   bigint not null references public.pedidos(id) on delete cascade,
@@ -165,6 +178,41 @@ begin
   where id = p_id;
 end $$;
 
+-- Registrar el resultado de un pago de Getnet (solo lo llaman las Edge Functions con la clave de servicio).
+-- Idempotente: un pago aprobado no se procesa dos veces. Si se aprueba, el pedido pasa a "pagado" y
+-- descuenta stock; si justo faltara stock (otra compra simultánea), queda en "nuevo" con una nota interna.
+create or replace function public.registrar_pago_getnet(p_id bigint, p_estado text, p_detalle jsonb default null) returns text
+language plpgsql security definer set search_path = public as $$
+declare v_ped record; falta record;
+begin
+  if p_estado not in ('pendiente', 'aprobado', 'rechazado') then raise exception 'Estado de pago inválido'; end if;
+  select * into v_ped from pedidos where id = p_id for update;
+  if not found then raise exception 'Pedido no encontrado'; end if;
+  if v_ped.pago_estado = 'aprobado' then return 'aprobado'; end if;  -- ya procesado
+
+  update pedidos set pago_estado = p_estado, getnet_detalle = coalesce(p_detalle, getnet_detalle),
+         pago_actualizado = now(), actualizado = now()
+   where id = p_id;
+
+  if p_estado = 'aprobado' and v_ped.estado = 'nuevo' and not v_ped.stock_descontado then
+    select i.nombre, pr.stock, i.cantidad into falta
+      from pedido_items i join productos pr on pr.id = i.producto_id
+     where i.pedido_id = p_id and pr.stock < i.cantidad limit 1;
+    if found then
+      update pedidos set notas_internas = concat_ws(E'\n', notas_internas,
+             format('Pago aprobado en Getnet pero falta stock de %s (hay %s, pide %s). Revisar con el cliente.', falta.nombre, falta.stock, falta.cantidad))
+       where id = p_id;
+    else
+      update productos pr set stock = pr.stock - i.cantidad, actualizado = now()
+        from pedido_items i where i.pedido_id = p_id and pr.id = i.producto_id;
+      update pedidos set estado = 'pagado', stock_descontado = true, pagado_en = now(),
+             forma_pago = coalesce(forma_pago, 'Getnet (tarjeta)')
+       where id = p_id;
+    end if;
+  end if;
+  return p_estado;
+end $$;
+
 -- ---------- Seguridad: Row Level Security ----------
 alter table public.productos    enable row level security;
 alter table public.costos       enable row level security;
@@ -208,6 +256,13 @@ revoke all on public.admins from anon;
 
 revoke execute on function public.crear_pedido(jsonb, jsonb) from public;
 grant execute on function public.crear_pedido(jsonb, jsonb) to anon, authenticated;
+revoke execute on function public.registrar_pago_getnet(bigint, text, jsonb) from public, anon, authenticated;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function public.registrar_pago_getnet(bigint, text, jsonb) to service_role;
+    grant execute on function public.crear_pedido(jsonb, jsonb) to service_role;
+  end if;
+end $$;
 revoke execute on function public.cambiar_estado_pedido(bigint, public.estado_pedido) from public, anon;
 grant execute on function public.cambiar_estado_pedido(bigint, public.estado_pedido) to authenticated;
 

@@ -81,4 +81,38 @@ reset role;
 set role anon;
 do $$ begin delete from productos where id = 'tar'; assert exists (select 1 from productos where id = 'tar'), 'anon no debe borrar'; raise notice 'OK anon no elimina productos'; end $$;
 reset role;
+-- ===== Pago Getnet =====
+-- clientes y administrador no pueden registrar pagos (solo las Edge Functions con clave de servicio)
+set role anon;
+do $$ begin perform public.registrar_pago_getnet(1, 'aprobado'); raise exception 'FALLA'; exception when insufficient_privilege then raise notice 'OK anon no registra pagos'; end $$;
+reset role;
+set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+do $$ begin perform public.registrar_pago_getnet(1, 'aprobado'); raise exception 'FALLA'; exception when insufficient_privilege then raise notice 'OK admin no registra pagos a mano'; end $$;
+reset role;
+set role service_role;
+select public.crear_pedido('{"nombre":"Luis","telefono":"912345678","entrega":"retiro"}', '[{"id":"mc-apc-1l","cantidad":1}]') as pedido_g \gset
+do $$ declare s_antes int; begin
+  s_antes := (select stock from productos where id = 'mc-apc-1l');
+  perform public.registrar_pago_getnet(currval(pg_get_serial_sequence('pedidos','id')), 'rechazado');
+  assert (select pago_estado from pedidos order by id desc limit 1) = 'rechazado';
+  assert (select stock from productos where id = 'mc-apc-1l') = s_antes, 'rechazo no toca stock';
+  perform public.registrar_pago_getnet(currval(pg_get_serial_sequence('pedidos','id')), 'aprobado', '{"autorizacion":"999"}');
+  perform public.registrar_pago_getnet(currval(pg_get_serial_sequence('pedidos','id')), 'aprobado');  -- notificación repetida
+  assert (select stock from productos where id = 'mc-apc-1l') = s_antes - 1, 'aprobado descuenta stock UNA vez';
+  assert (select estado from pedidos order by id desc limit 1) = 'pagado', 'pasa a pagado';
+  assert (select forma_pago from pedidos order by id desc limit 1) = 'Getnet (tarjeta)';
+  raise notice 'OK pago aprobado: pagado, stock descontado una vez, idempotente';
+end $$;
+-- pago aprobado sin stock disponible: no descuenta, deja nota
+update productos set stock = 0 where id = 'tar';
+insert into pedidos (cliente_nombre, cliente_telefono, entrega, total) values ('Eva', '912345678', 'retiro', 16000);
+insert into pedido_items (pedido_id, producto_id, nombre, precio, cantidad) values (currval(pg_get_serial_sequence('pedidos','id')), 'tar', 'TAR', 16000, 1);
+do $$ begin
+  perform public.registrar_pago_getnet(currval(pg_get_serial_sequence('pedidos','id')), 'aprobado');
+  assert (select estado from pedidos order by id desc limit 1) = 'nuevo';
+  assert (select notas_internas like '%falta stock de TAR%' from pedidos order by id desc limit 1);
+  assert (select stock from productos where id = 'tar') = 0;
+  raise notice 'OK pago aprobado sin stock queda para revisión';
+end $$;
+reset role;
 select 'TODAS LAS PRUEBAS PASARON' as resultado;

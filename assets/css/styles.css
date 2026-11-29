@@ -209,6 +209,21 @@ body[data-fase="enviado"] .fase--enviado { display: block; }
 body[data-fase="vacio"] .fase--vacio,
 body[data-fase="listo"] .fase--listo,
 body[data-fase="enviado"] .fase--enviado { display: grid; }
+body[data-fase="cargando"] .fase--cargando,
+body[data-fase="aprobado"] .fase--aprobado,
+body[data-fase="rechazado"] .fase--rechazado,
+body[data-fase="pendiente"] .fase--pendiente,
+body[data-fase="error"] .fase--error { display: grid; }
+.pago-page { min-height: 70vh; }
+.done__icon--ok { border-color: var(--wa); color: var(--wa); }
+.done__icon--error { border-color: var(--error); color: var(--error); }
+.recibo { width: min(460px, 100%); padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); text-align: left; }
+.recibo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .88rem; }
+.recibo li, .recibo__total { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
+.recibo__total { margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 700; }
+.small { font-size: .78rem; }
+.spinner { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line-strong); border-top-color: var(--accent); animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
 .state { justify-items: center; gap: 18px; text-align: center; padding: 56px 0 24px; }
 .state p { margin: 0; max-width: 46ch; }
 .state .eyebrow { margin: 0; }
@@ -230,6 +245,14 @@ body[data-fase="enviado"] .fase--enviado { display: grid; }
 .summary { position: sticky; top: 96px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
 .summary__title { font-size: 1.7rem; margin-bottom: 4px; }
 .summary__total { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+/* Medio de pago (textos y logo exigidos por Getnet) */
+body:not([data-pago="getnet"]) .solo-getnet,
+body:not([data-pago="whatsapp"]) .solo-whatsapp { display: none; }
+.medio-pago { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); }
+.medio-pago__logo { flex: none; display: grid; place-items: center; width: 84px; height: 48px; border-radius: 4px; background: #fff; }
+.medio-pago__logo img { width: 72px; height: auto; }
+.medio-pago__titulo { margin: 0 0 4px; font-weight: 700; font-size: .9rem; }
+.medio-pago__texto { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.5; }
 .form-error { margin: 0; color: var(--error); font-size: .82rem; }
 .form-error:empty { display: none; }
 .summary__note { margin: 0; color: var(--muted); font-size: .75rem; text-align: center; }

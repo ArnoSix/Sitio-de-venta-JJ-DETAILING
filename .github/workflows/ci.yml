@@ -16,6 +16,16 @@ jobs:
           node-version: 22
       - run: npm test
 
+  functions:
+    name: Edge Functions (tipos Deno)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.1.4
+      - run: deno check --node-modules-dir=none supabase/functions/getnet-*/index.ts
+
   db:
     name: Pruebas de la base de datos (seguridad y stock)
     runs-on: ubuntu-latest

@@ -61,7 +61,7 @@ Prioridad MoSCoW: **M** = Must, **S** = Should, **C** = Could. Estimación en pu
 | HU-20 | Como **dueño** quiero conectar el panel a mi cuenta de Supabase | M | 2 | 🔄 Sprint 3 (requiere al Product Owner) |
 | HU-21 | Como **dueño** quiero cargar mi inventario completo (40 productos) con fotos y precios | M | 5 | ✅ Sprint 3 |
 | HU-22 | Como **dueño** quiero eliminar productos repetidos desde el panel | S | 2 | ✅ Sprint 3 |
-| HU-12 | Como **cliente** quiero pagar en línea con tarjeta (Webpay / Mercado Pago) | C | 8 | Backlog |
+| HU-12 | Como **cliente** quiero pagar en línea con tarjeta (Getnet Web Checkout) | M | 8 | ✅ Sprint 4 (falta validación de Getnet) |
 | HU-13 | Como **dueño** quiero administrar el catálogo desde una planilla | C | 5 | Backlog |
 
 ### Criterios de aceptación (Sprint 1)
@@ -91,6 +91,12 @@ Prioridad MoSCoW: **M** = Must, **S** = Should, **C** = Could. Estimación en pu
 - **Historias:** HU-01 a HU-08 (25 pts).
 - **Incremento:** catálogo, filtros, carrito persistente, entrega, checkout y documentación de arquitectura.
 - **Calidad:** 17 pruebas unitarias en verde, CI configurado, verificación en móvil y escritorio.
+
+### Sprint 4 — "Pago con tarjeta" 🔄
+
+- **Objetivo:** cobrar los pedidos con Getnet Web Checkout.
+- **Hecho:** integración por API en Edge Functions, página de resultado, estado del pago en el panel, pruebas de firma y de base de datos.
+- **Pendiente (Product Owner):** Supabase, publicar la tienda, pruebas con tarjetas de prueba y Formulario de Validación ([GETNET.md](GETNET.md)).
 
 ### Sprint 3 — "Panel de administrador" ✅
 

@@ -1,0 +1,14 @@
+# Configuración de Supabase para las Edge Functions de pago.
+# Las funciones validan sus propios datos (token del pedido, firma de Getnet, token de revisión),
+# por eso no exigen sesión de usuario (Getnet llama a la notificación sin credenciales de Supabase).
+[functions.getnet-pago]
+verify_jwt = false
+
+[functions.getnet-estado]
+verify_jwt = false
+
+[functions.getnet-notificacion]
+verify_jwt = false
+
+[functions.getnet-revision]
+verify_jwt = false

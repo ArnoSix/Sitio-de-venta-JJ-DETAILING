@@ -85,6 +85,11 @@ body:not([data-vista="panel"]) .admin-user { visibility: hidden; }
 .pill--entregado { color: var(--st-entregado); }
 .pill--cancelado { color: var(--st-cancelado); }
 .stock-bajo { color: var(--st-nuevo); font-weight: 700; }
+.pills { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.pill--pago { font-weight: 500; }
+.pago-getnet { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+.pago-getnet img { flex: none; padding: 4px; border-radius: 3px; background: #fff; }
+.pago-getnet p { margin: 0; }
 .stock-cero { color: var(--bad); font-weight: 700; }
 
 /* ---------- Diálogos ---------- */

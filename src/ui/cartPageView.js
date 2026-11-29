@@ -40,15 +40,22 @@ export function mountCartPage(app) {
     if (error) error.textContent = "";
   });
   const enviar = form.querySelector('[type="submit"]');
+  const textoBoton = app.pagoEnLinea ? "Pagar con tarjeta" : "Confirmar pedido";
+  enviar.textContent = textoBoton;
+  document.body.dataset.pago = app.pagoEnLinea ? "getnet" : "whatsapp";
   const errorGeneral = $("#checkout-error");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     errorGeneral.textContent = "";
     enviar.disabled = true;
-    enviar.textContent = "Confirmando…";
-    const { errores, error, url } = await app.prepararPedido(Object.fromEntries(new FormData(form)));
+    enviar.textContent = app.pagoEnLinea ? "Conectando con Getnet…" : "Confirmando…";
+    const { errores, error, url, redirect } = await app.prepararPedido(Object.fromEntries(new FormData(form)));
+    if (redirect) {
+      window.location.assign(redirect); // a la página segura de Getnet
+      return;
+    }
     enviar.disabled = false;
-    enviar.textContent = "Confirmar pedido";
+    enviar.textContent = textoBoton;
     form.querySelectorAll("[data-error]").forEach((el) => (el.textContent = errores?.[el.dataset.error] ?? ""));
     if (errores) {
       form.querySelector(`[name="${Object.keys(errores)[0]}"]`)?.focus();

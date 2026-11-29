@@ -96,6 +96,7 @@ sequenceDiagram
 ```
 ├── index.html               Tienda (catálogo)
 ├── carrito.html             Página del carrito y datos de entrega
+├── pago.html                Resultado del pago con Getnet
 ├── admin.html               Panel de administrador
 ├── supabase/                Esquema SQL, datos iniciales y pruebas de la base de datos
 ├── assets/
@@ -135,6 +136,7 @@ flowchart LR
 - `src/admin/`: panel con dos fuentes intercambiables (`supabaseSource`, `demoSource`) y vistas por pestaña.
 - Reglas de negocio puras y probadas: `domain/orderStatus.js` (estados y stock) y `domain/reports.js` (ventas, ganancia, más vendidos, CSV).
 - Detalle y seguridad: [ADMINISTRADOR.md](ADMINISTRADOR.md) y [ADR-0003](adr/0003-supabase-para-administrador.md).
+- **Pago con tarjeta:** Edge Functions `getnet-pago`, `getnet-estado`, `getnet-notificacion` y `getnet-revision` (Deno) con la lógica pura en `supabase/functions/_shared/`. Detalle en [GETNET.md](GETNET.md) y [ADR-0004](adr/0004-pago-getnet-web-checkout.md).
 
 ## 6. Atributos de calidad
 

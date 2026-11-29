@@ -8,7 +8,7 @@ import { PRODUCTS } from "../data/products.js";
 import { STORE_CONFIG } from "../config/store.config.js";
 import { cambiarEstado } from "../domain/orderStatus.js";
 
-const KEY = "jj-admin-demo:v2"; // v2: catálogo de 40 productos
+const KEY = "jj-admin-demo:v3"; // v3: pedidos con pago Getnet
 export const MSG_CON_PEDIDOS = "Este producto aparece en pedidos registrados, así que no se puede eliminar sin perder ese historial. Desmarca \"Visible en la tienda\" para ocultarlo.";
 
 function semilla() {
@@ -44,6 +44,7 @@ function semilla() {
       formaPago: venta ? "Transferencia" : null, empresaEnvio: estado === "enviado" || estado === "entregado" ? "Starken" : null,
       costoEnvio: estado === "enviado" || estado === "entregado" ? 4990 : null, seguimiento: estado === "enviado" ? "DEMO123456" : null,
       notasInternas: null, stockDescontado: venta, pagadoEn: venta ? fecha(dias - 0.2, 18) : null, items: its,
+      ...(i % 2 === 0 || venta ? { getnetRequestId: String(1000 + i), pagoEstado: venta ? "aprobado" : estado === "cancelado" ? "rechazado" : "pendiente", getnet: venta ? { autorizacion: "DEMO" + i, referenciaInterna: String(90000 + i), medio: "Visa" } : null, formaPago: venta ? "Getnet (tarjeta)" : null } : {}),
     };
   });
   const c = STORE_CONFIG;

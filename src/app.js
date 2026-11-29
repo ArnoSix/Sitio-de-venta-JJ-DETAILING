@@ -10,7 +10,7 @@ import { findById } from "./services/catalogService.js";
 import { createCartRepository } from "./services/cartRepository.js";
 import { createStore } from "./services/store.js";
 import { cargarCatalogo } from "./services/catalogSource.js";
-import { rpc } from "./services/supabaseRest.js";
+import { iniciarPago, recordarPago } from "./services/pagoService.js";
 
 export async function createApp(extraState = {}) {
   const { products, config } = await cargarCatalogo();
@@ -53,27 +53,30 @@ export async function createApp(extraState = {}) {
     quitarProducto(id) {
       updateCart((c) => removeItem(c, id));
     },
+    /** Con Supabase configurado el pago es en línea (Getnet); sin él, el pedido se coordina por WhatsApp. */
+    pagoEnLinea: backendActivo(),
+
     /**
-     * Valida, registra el pedido (si hay base de datos) y arma el mensaje.
-     * Devuelve { errores } por campo, { error } general o { url } de WhatsApp.
+     * Valida los datos y prepara el pedido.
+     *  - Pago en línea: crea el pedido en el servidor y devuelve { redirect } a la página de Getnet.
+     *  - Sin backend:   devuelve { url } de WhatsApp con el detalle.
+     * Errores: { errores } por campo o { error } general.
      */
     async prepararPedido(datos) {
       const { valido, errores } = validateCustomer(datos);
       if (!valido) return { errores };
       const lines = getLines(store.getState().cart, products);
-      let numero = null;
       if (backendActivo()) {
         try {
-          numero = await rpc("crear_pedido", {
-            cliente: datos,
-            items: lines.map((l) => ({ id: l.product.id, cantidad: l.cantidad })),
-          });
+          const r = await iniciarPago(datos, lines.map((l) => ({ id: l.product.id, cantidad: l.cantidad })));
+          recordarPago(r.pedido, r.token);
+          return { redirect: r.processUrl };
         } catch (e) {
-          return { error: `No pudimos registrar tu pedido: ${e.message}. Revisa el carrito o escríbenos por WhatsApp.` };
+          return { error: `No pudimos iniciar el pago: ${e.message}` };
         }
       }
-      const pedido = buildOrder(lines, datos, numero);
-      return { url: whatsappUrl(config.whatsapp, buildWhatsAppMessage(pedido, config)), numero };
+      const pedido = buildOrder(lines, datos);
+      return { url: whatsappUrl(config.whatsapp, buildWhatsAppMessage(pedido, config)) };
     },
     vaciarCarrito() {
       updateCart(() => clearCart());
