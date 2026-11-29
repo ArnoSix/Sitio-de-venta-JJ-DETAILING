@@ -35,7 +35,7 @@ En **`/admin.html`**: pedidos, productos y stock, ventas y ganancias, y configur
 El sitio usa módulos de JavaScript, así que debe abrirse con un servidor (no con doble clic):
 
 ```bash
-npm start        # o: python3 -m http.server 8080
+npm start        # servidor de producción en http://localhost:8080
 ```
 
 Luego abre <http://localhost:8080>.
@@ -48,13 +48,22 @@ npm test
 
 Ejecuta las pruebas unitarias del dominio y servicios (Node 18+, sin instalar nada). También corren automáticamente en GitHub Actions en cada push.
 
-## Publicar gratis (GitHub Pages)
+## Publicar en internet
 
-1. En GitHub: **Settings → Pages**.
-2. En *Source* elige **Deploy from a branch**, rama `main`, carpeta `/ (root)` y guarda.
-3. En un par de minutos el sitio queda en `https://arnosix.github.io/sitio-de-venta-jj-detailing/`.
+### Railway (recomendado)
 
-> GitHub Pages en repositorios **privados** requiere un plan pagado. Si tu cuenta es gratuita, haz el repositorio público o usa Netlify / Vercel (gratis, conectando este repo).
+El proyecto ya trae `server.js` (servidor sin dependencias) y `railway.json`.
+
+1. Entra a <https://railway.com> e inicia sesión con tu cuenta de GitHub.
+2. **New Project → Deploy from GitHub repo** y elige `Sitio-de-venta-JJ-DETAILING` (si no aparece, pulsa *Configure GitHub App* y dale acceso al repositorio).
+3. Railway detecta Node y ejecuta `npm start`. Espera a que el despliegue quede en verde (*Active*).
+4. En el servicio: **Settings → Networking → Generate Domain**. Esa es la URL pública de tu tienda (ej. `https://jj-detailing.up.railway.app`). Ahí mismo puedes conectar tu propio dominio.
+
+Cada vez que se sube un cambio a `main`, Railway vuelve a publicar solo.
+
+### GitHub Pages (alternativa gratuita, ya activa)
+
+La rama `gh-pages` publica el sitio en <https://arnosix.github.io/Sitio-de-venta-JJ-DETAILING/>.
 
 ## Documentación
 
