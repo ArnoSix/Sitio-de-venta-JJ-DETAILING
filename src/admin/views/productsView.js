@@ -109,7 +109,10 @@ export function mountProducts(root, ctx) {
           </div>
         </div>
         <p class="form-error" id="prod-error" role="alert"></p>
-        <div class="dlg__actions"><button type="submit" class="btn btn--primary">${nuevo ? "Crear producto" : "Guardar cambios"}</button></div>
+        <div class="dlg__actions">
+          ${nuevo ? "" : '<button type="button" class="btn btn--danger" id="prod-delete">Eliminar producto</button>'}
+          <button type="submit" class="btn btn--primary">${nuevo ? "Crear producto" : "Guardar cambios"}</button>
+        </div>
       </form>`;
 
     let quitarFoto = false;
@@ -118,6 +121,26 @@ export function mountProducts(root, ctx) {
       if (archivo) $("#foto-preview", dlg).innerHTML = `<img src="${URL.createObjectURL(archivo)}" alt="">`;
     });
     $("#foto-quitar", dlg)?.addEventListener("click", () => { quitarFoto = true; archivo = null; $("#foto-preview", dlg).innerHTML = productArt({ ...p, imagen: null }); });
+
+    $("#prod-delete", dlg)?.addEventListener("click", async (e) => {
+      const b = e.currentTarget;
+      if (!b.dataset.confirmar) {
+        b.dataset.confirmar = "1";
+        b.textContent = "Pulsa otra vez para eliminar";
+        setTimeout(() => { delete b.dataset.confirmar; b.textContent = "Eliminar producto"; }, 3500);
+        return;
+      }
+      b.disabled = true;
+      try {
+        await ctx.source.eliminarProducto(p.id);
+        await ctx.recargar();
+        ctx.toast(`${p.nombre} eliminado`);
+        dlg.close();
+      } catch (er) {
+        $("#prod-error", dlg).textContent = er.message;
+        b.disabled = false;
+      }
+    });
 
     $("#form-prod", dlg).addEventListener("submit", async (e) => {
       e.preventDefault();

@@ -5,7 +5,7 @@ El panel está en **`/admin.html`** (por ejemplo `https://tu-tienda.cl/admin.htm
 | Pestaña | Qué puedes hacer |
 |---|---|
 | **Pedidos** | Ver los pedidos que confirman los clientes, cambiar su estado (Nuevo → Pagado → Enviado → Entregado, o Cancelar), registrar forma de pago, empresa y costo de envío, N° de seguimiento y notas internas, escribir al cliente por WhatsApp y enviarle el seguimiento. |
-| **Productos** | Crear y editar productos: precio, precio anterior (oferta), **costo** (privado), stock, categoría, foto, visible/oculto y destacado. Ver margen e inventario valorizado. |
+| **Productos** | Crear, editar y **eliminar** productos (si ya tiene pedidos, se oculta en vez de borrarse para no perder el historial): precio, precio anterior (oferta), **costo** (privado), stock, categoría, foto, visible/oculto y destacado. Ver margen e inventario valorizado. |
 | **Ventas** | Resumen del mes (ventas, ganancia, pedidos, ticket promedio) comparado con el mes anterior, productos más vendidos, stock bajo y exportación a Excel. |
 | **Configuración** | WhatsApp, textos de entrega, punto de retiro, umbral de stock bajo y redes sociales. |
 

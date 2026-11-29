@@ -8,10 +8,11 @@ import { PRODUCTS } from "../data/products.js";
 import { STORE_CONFIG } from "../config/store.config.js";
 import { cambiarEstado } from "../domain/orderStatus.js";
 
-const KEY = "jj-admin-demo:v1";
+const KEY = "jj-admin-demo:v2"; // v2: catálogo de 40 productos
+export const MSG_CON_PEDIDOS = "Este producto aparece en pedidos registrados, así que no se puede eliminar sin perder ese historial. Desmarca \"Visible en la tienda\" para ocultarlo.";
 
 function semilla() {
-  const productos = PRODUCTS.map((p, i) => ({ ...p, stock: p.stock + 4, visible: true, orden: i, costo: Math.round((p.precio * 0.65) / 100) * 100 }));
+  const productos = PRODUCTS.map((p, i) => ({ ...p, stock: p.stock + 4, visible: p.visible !== false, orden: i, costo: Math.round((p.precio * 0.65) / 100) * 100 }));
   const byId = Object.fromEntries(productos.map((p) => [p.id, p]));
   const hoy = new Date();
   const fecha = (diasAtras, hora = 11) => {
@@ -70,6 +71,11 @@ export function createDemoSource(storage = globalThis.localStorage) {
       if (esNuevo && i >= 0) throw new Error("Ya existe un producto con ese código");
       if (i >= 0) db.productos[i] = { ...db.productos[i], ...p };
       else db.productos.push({ ...p, orden: db.productos.length });
+      guardar();
+    },
+    async eliminarProducto(id) {
+      if (db.pedidos.some((o) => o.items.some((i) => i.productoId === id))) throw new Error(MSG_CON_PEDIDOS);
+      db.productos = db.productos.filter((p) => p.id !== id);
       guardar();
     },
     /** En demo la foto se reduce y se guarda en el navegador. */

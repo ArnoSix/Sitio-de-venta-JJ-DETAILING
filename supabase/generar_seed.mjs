@@ -6,10 +6,10 @@ import { STORE_CONFIG as c } from "../src/config/store.config.js";
 const qs = (v) => `'${String(v ?? "").replace(/'/g, "''")}'`; // texto obligatorio (puede ser vacío)
 const q = (v) => (v === undefined || v === null || v === "" ? "null" : `'${String(v).replace(/'/g, "''")}'`);
 const filas = PRODUCTS.map((p, i) =>
-  `  (${q(p.id)}, ${q(p.nombre)}, ${q(p.categoria)}, ${p.precio}, ${p.precioAntes ?? "null"}, ${qs(p.tamano)}, ${q(p.envase)}, ${q(p.imagen)}, ${qs(p.descripcion)}, ${p.stock}, ${p.destacado ? "true" : "false"}, ${i})`
+  `  (${q(p.id)}, ${q(p.nombre)}, ${q(p.categoria)}, ${p.precio}, ${p.precioAntes ?? "null"}, ${qs(p.tamano)}, ${q(p.envase)}, ${q(p.imagen)}, ${qs(p.descripcion)}, ${p.stock}, ${p.destacado ? "true" : "false"}, ${p.visible === false ? "false" : "true"}, ${i})`
 );
 console.log(`-- Datos iniciales de JJ DETAILING (generado por generar_seed.mjs). Ejecutar después de schema.sql.
-insert into public.productos (id, nombre, categoria, precio, precio_antes, tamano, envase, imagen, descripcion, stock, destacado, orden) values
+insert into public.productos (id, nombre, categoria, precio, precio_antes, tamano, envase, imagen, descripcion, stock, destacado, visible, orden) values
 ${filas.join(",\n")}
 on conflict (id) do nothing;
 

@@ -24,7 +24,7 @@ En **`/admin.html`**: pedidos, productos y stock, ventas y ganancias, y configur
 | Cambiar el logo                         | reemplaza `assets/img/logo-fondo-oscuro.svg` (sitio) y `logo-fondo-claro.svg` (fondos blancos); los `.png` se usan al compartir el enlace |
 | Poner fotos de productos                | usa `tools/fotos/procesar_foto.py` (quita el fondo con IA y la deja en el estudio oscuro de la marca) y escribe la ruta en `imagen`. Sin foto se muestra una ilustración del envase |
 
-> El catálogo se cargó desde la planilla *Productos punto de venta*. El costo de compra **no** se publica: solo precio de venta y stock.
+> El catálogo (40 productos) se cargó desde tu inventario. El costo de compra **no** se publica: solo precio de venta y stock.
 
 ## Ejecutar en tu computador
 

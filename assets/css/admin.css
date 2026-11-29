@@ -96,6 +96,8 @@ body:not([data-vista="panel"]) .admin-user { visibility: hidden; }
 .dlg__body { padding: 22px 24px 26px; display: grid; gap: 20px; }
 .dlg__body h3 { font-family: var(--font); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); margin-bottom: 12px; }
 .dlg__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.btn--danger { margin-right: auto; background: transparent; border-color: rgba(255, 138, 155, .45); color: var(--bad); }
+.btn--danger:hover, .btn--danger[data-confirmar] { background: var(--bad); border-color: var(--bad); color: #2a0008; }
 
 .estado-bar { display: flex; flex-wrap: wrap; gap: 8px; }
 .estado-btn { min-height: 40px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: transparent; color: var(--muted); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; cursor: pointer; transition: all .2s; }

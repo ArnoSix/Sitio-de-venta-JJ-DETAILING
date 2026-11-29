@@ -9,7 +9,8 @@ update public.productos set visible = false where id = 'mc-tire-wet-5l';
 -- ===== Cliente anónimo =====
 set role anon;
 do $$ begin
-  assert (select count(*) from productos) = 14, 'anon ve solo productos visibles';
+  assert not exists (select 1 from productos where id = 'mc-tire-wet-5l'), 'anon no ve productos ocultos';
+  assert exists (select 1 from productos where id = 'rose-foam-1l'), 'anon ve productos visibles';
   assert (select count(*) from costos) = 0, 'anon no debe ver costos';
 exception when insufficient_privilege then null; end $$;
 do $$ begin perform 1 from costos; raise exception 'FALLA: anon leyó costos'; exception when insufficient_privilege then raise notice 'OK anon sin acceso a costos'; end $$;
@@ -52,7 +53,7 @@ select public.cambiar_estado_pedido(1, 'pagado');
 select public.cambiar_estado_pedido(1, 'enviado');
 do $$ begin
   assert (select stock from productos where id = 'rose-foam-5l') = 0, 'stock 2-2=0';
-  assert (select stock from productos where id = 'mc-apc-1l') = 0, 'stock 1-1=0';
+  assert (select stock from productos where id = 'mc-apc-1l') = 1, 'stock 2-1=1';
   assert (select pagado_en is not null from pedidos where id = 1), 'fecha de pago';
   raise notice 'OK pagar/enviar descuenta stock una sola vez';
 end $$;
@@ -65,6 +66,19 @@ end $$;
 -- productos y costos editables por el admin
 update productos set precio = 43000 where id = 'rose-foam-5l';
 update costos set costo = 31000 where producto_id = 'rose-foam-5l';
-do $$ begin assert (select precio from productos where id='rose-foam-5l') = 43000; assert (select count(*) from productos) = 15, 'admin ve ocultos'; raise notice 'OK admin edita productos, costos y ve ocultos'; end $$;
+do $$ begin assert (select precio from productos where id='rose-foam-5l') = 43000; assert exists (select 1 from productos where id = 'mc-tire-wet-5l'), 'admin ve ocultos'; raise notice 'OK admin edita productos, costos y ve ocultos'; end $$;
+-- eliminar: un producto con pedidos no se puede borrar (se oculta); uno sin pedidos sí, y su costo se borra en cascada
+do $$ begin delete from productos where id = 'rose-foam-5l'; raise exception 'FALLA: borró producto con pedidos'; exception when foreign_key_violation then raise notice 'OK producto con pedidos no se elimina'; end $$;
+insert into costos values ('car-wash-1l', 5600) on conflict do nothing;
+delete from productos where id = 'car-wash-1l';
+do $$ begin
+  assert not exists (select 1 from productos where id = 'car-wash-1l'), 'producto eliminado';
+  assert not exists (select 1 from costos where producto_id = 'car-wash-1l'), 'costo eliminado en cascada';
+  raise notice 'OK admin elimina producto sin pedidos';
+end $$;
+reset role;
+-- un cliente no puede eliminar productos
+set role anon;
+do $$ begin delete from productos where id = 'tar'; assert exists (select 1 from productos where id = 'tar'), 'anon no debe borrar'; raise notice 'OK anon no elimina productos'; end $$;
 reset role;
 select 'TODAS LAS PRUEBAS PASARON' as resultado;

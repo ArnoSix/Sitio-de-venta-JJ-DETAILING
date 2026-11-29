@@ -5,6 +5,7 @@
  */
 import { BACKEND } from "../config/backend.js";
 import { productoDesdeFila } from "../services/catalogSource.js";
+import { MSG_CON_PEDIDOS } from "./demoSource.js";
 
 const SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 
@@ -72,6 +73,11 @@ export async function createSupabaseSource() {
       else ok(await sb.from("productos").update(fila).eq("id", p.id));
       if (p.costo == null) ok(await sb.from("costos").delete().eq("producto_id", p.id));
       else ok(await sb.from("costos").upsert({ producto_id: p.id, costo: p.costo }));
+    },
+    async eliminarProducto(id) {
+      const { error } = await sb.from("productos").delete().eq("id", id);
+      if (error?.code === "23503") throw new Error(MSG_CON_PEDIDOS); // tiene pedidos asociados
+      if (error) throw new Error(error.message);
     },
     async subirFoto(file, id) {
       const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");

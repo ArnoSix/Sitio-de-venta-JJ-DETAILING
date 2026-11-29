@@ -59,6 +59,8 @@ Prioridad MoSCoW: **M** = Must, **S** = Should, **C** = Could. Estimación en pu
 | HU-18 | Como **dueño** quiero ver ventas, ganancia, más vendidos y stock bajo, y exportarlos a Excel | S | 5 | ✅ Sprint 3 |
 | HU-19 | Como **dueño** quiero cambiar WhatsApp, textos de entrega y redes sin tocar código | S | 2 | ✅ Sprint 3 |
 | HU-20 | Como **dueño** quiero conectar el panel a mi cuenta de Supabase | M | 2 | 🔄 Sprint 3 (requiere al Product Owner) |
+| HU-21 | Como **dueño** quiero cargar mi inventario completo (40 productos) con fotos y precios | M | 5 | ✅ Sprint 3 |
+| HU-22 | Como **dueño** quiero eliminar productos repetidos desde el panel | S | 2 | ✅ Sprint 3 |
 | HU-12 | Como **cliente** quiero pagar en línea con tarjeta (Webpay / Mercado Pago) | C | 8 | Backlog |
 | HU-13 | Como **dueño** quiero administrar el catálogo desde una planilla | C | 5 | Backlog |
 

@@ -39,7 +39,7 @@ export const configDesdeFila = (f) => ({
 });
 
 export async function cargarCatalogo() {
-  const local = { products: PRODUCTS, config: STORE_CONFIG, origen: "local" };
+  const local = { products: Object.freeze(PRODUCTS.filter((p) => p.visible !== false)), config: STORE_CONFIG, origen: "local" };
   if (!backendActivo()) return local;
   try {
     const [filas, conf] = await Promise.all([
