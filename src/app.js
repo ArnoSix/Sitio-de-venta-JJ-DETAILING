@@ -3,7 +3,7 @@
  * Crea el estado, conecta la persistencia y expone los casos de uso.
  * Cada página (src/pages/*.js) solo monta sus vistas sobre este núcleo.
  */
-import { backendActivo } from "./config/backend.js";
+import { backendActivo, pagoEnLineaActivo } from "./config/backend.js";
 import { addItem, setQuantity, removeItem, clearCart, getLines, countItems } from "./domain/cart.js";
 import { validateCustomer, buildOrder, buildWhatsAppMessage, whatsappUrl } from "./domain/order.js";
 import { findById } from "./services/catalogService.js";
@@ -11,6 +11,7 @@ import { createCartRepository } from "./services/cartRepository.js";
 import { createStore } from "./services/store.js";
 import { cargarCatalogo } from "./services/catalogSource.js";
 import { iniciarPago, recordarPago } from "./services/pagoService.js";
+import { rpc } from "./services/supabaseRest.js";
 
 export async function createApp(extraState = {}) {
   const { products, config } = await cargarCatalogo();
@@ -53,8 +54,8 @@ export async function createApp(extraState = {}) {
     quitarProducto(id) {
       updateCart((c) => removeItem(c, id));
     },
-    /** Con Supabase configurado el pago es en línea (Getnet); sin él, el pedido se coordina por WhatsApp. */
-    pagoEnLinea: backendActivo(),
+    /** Con Getnet activado el pago es en línea; si no, el pedido se coordina por WhatsApp. */
+    pagoEnLinea: pagoEnLineaActivo(),
 
     /**
      * Valida los datos y prepara el pedido.
@@ -66,7 +67,7 @@ export async function createApp(extraState = {}) {
       const { valido, errores } = validateCustomer(datos);
       if (!valido) return { errores };
       const lines = getLines(store.getState().cart, products);
-      if (backendActivo()) {
+      if (pagoEnLineaActivo()) {
         try {
           const r = await iniciarPago(datos, lines.map((l) => ({ id: l.product.id, cantidad: l.cantidad })));
           recordarPago(r.pedido, r.token);
@@ -75,7 +76,18 @@ export async function createApp(extraState = {}) {
           return { error: `No pudimos iniciar el pago: ${e.message}` };
         }
       }
-      const pedido = buildOrder(lines, datos);
+      let numero = null;
+      if (backendActivo()) {
+        // Registra el pedido en el panel (precios y stock los valida la base de datos).
+        try {
+          numero = await rpc("crear_pedido", { cliente: datos, items: lines.map((l) => ({ id: l.product.id, cantidad: l.cantidad })) });
+        } catch (e) {
+          const msg = String(e?.data?.message || e?.message || "");
+          if (/stock|disponible/i.test(msg)) return { error: msg };
+          console.warn("No se pudo registrar el pedido; se envía igual por WhatsApp.", e);
+        }
+      }
+      const pedido = buildOrder(lines, datos, numero);
       return { url: whatsappUrl(config.whatsapp, buildWhatsAppMessage(pedido, config)) };
     },
     vaciarCarrito() {
