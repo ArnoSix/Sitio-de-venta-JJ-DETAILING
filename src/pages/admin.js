@@ -24,12 +24,6 @@ async function iniciar() {
     return;
   }
 
-  if (source.modo === "demo") {
-    $("#admin-mode").hidden = false;
-    $("#demo-banner").hidden = false;
-    $("#demo-reset").addEventListener("click", async () => { source.reiniciar(); await ctx.recargar(); toast("Datos de ejemplo reiniciados"); });
-  }
-
   // ---------- Estado compartido del panel ----------
   const ctx = {
     source,
