@@ -12,6 +12,7 @@ import { createStore } from "./services/store.js";
 import { cargarCatalogo } from "./services/catalogSource.js";
 import { iniciarPago, recordarPago } from "./services/pagoService.js";
 import { rpc } from "./services/supabaseRest.js";
+import { api } from "./services/tiendaApi.js";
 
 export async function createApp(extraState = {}) {
   const { products, config } = await cargarCatalogo();
@@ -76,16 +77,17 @@ export async function createApp(extraState = {}) {
           return { error: `No pudimos iniciar el pago: ${e.message}` };
         }
       }
+      // Registra el pedido en el panel (precios y stock los valida el servidor) y luego abre WhatsApp.
       let numero = null;
-      if (backendActivo()) {
-        // Registra el pedido en el panel (precios y stock los valida la base de datos).
-        try {
-          numero = await rpc("crear_pedido", { cliente: datos, items: lines.map((l) => ({ id: l.product.id, cantidad: l.cantidad })) });
-        } catch (e) {
-          const msg = String(e?.data?.message || e?.message || "");
-          if (/stock|disponible/i.test(msg)) return { error: msg };
-          console.warn("No se pudo registrar el pedido; se envía igual por WhatsApp.", e);
-        }
+      const items = lines.map((l) => ({ id: l.product.id, cantidad: l.cantidad }));
+      try {
+        numero = backendActivo()
+          ? await rpc("crear_pedido", { cliente: datos, items })
+          : (await api("pedidos", { method: "POST", body: { cliente: datos, items } })).numero;
+      } catch (e) {
+        const msg = String(e?.message || "");
+        if (e?.status === 409 || /stock|disponible/i.test(msg)) return { error: msg };
+        console.warn("No se pudo registrar el pedido; se envía igual por WhatsApp.", e);
       }
       const pedido = buildOrder(lines, datos, numero);
       return { url: whatsappUrl(config.whatsapp, buildWhatsAppMessage(pedido, config)) };

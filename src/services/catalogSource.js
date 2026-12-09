@@ -1,12 +1,13 @@
 /**
  * Servicio: fuente del catálogo y la configuración de la tienda (patrón Repository).
- * Con Supabase configurado lee la base de datos; si no, o si falla la red,
- * usa el catálogo local para que la tienda nunca quede vacía.
+ * Con Supabase configurado lee la base de datos; si no, la API del servidor propio
+ * (Railway). Si nada responde, usa el catálogo local para que la tienda nunca quede vacía.
  */
 import { backendActivo } from "../config/backend.js";
 import { STORE_CONFIG } from "../config/store.config.js";
 import { PRODUCTS } from "../data/products.js";
 import { rest } from "./supabaseRest.js";
+import { api } from "./tiendaApi.js";
 
 /** Fila de la base de datos → producto de la tienda. */
 export const productoDesdeFila = (f) => ({
@@ -40,7 +41,14 @@ export const configDesdeFila = (f) => ({
 
 export async function cargarCatalogo() {
   const local = { products: Object.freeze(PRODUCTS.filter((p) => p.visible !== false)), config: STORE_CONFIG, origen: "local" };
-  if (!backendActivo()) return local;
+  if (!backendActivo()) {
+    try {
+      const { productos, config } = await api("catalogo", { timeout: 5000 });
+      return { products: Object.freeze(productos), config, origen: "servidor" };
+    } catch {
+      return local;
+    }
+  }
   try {
     const [filas, conf] = await Promise.all([
       rest("productos?select=*&visible=eq.true&order=orden.asc,nombre.asc"),

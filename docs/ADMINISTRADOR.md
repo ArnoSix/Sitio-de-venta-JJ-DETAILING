@@ -11,9 +11,22 @@ El panel está en **`/admin.html`** (por ejemplo `https://tu-tienda.cl/admin.htm
 
 **Reglas del stock:** se descuenta cuando marcas un pedido como **Pagado** (o Enviado/Entregado) y se devuelve si lo cancelas o lo regresas a Nuevo. Nunca se descuenta dos veces.
 
+## Panel real en Railway (sin Supabase)
+
+Cuando la tienda corre en Railway (`server.js`), el panel guarda todo en el propio servidor (`api.js`):
+productos, precios, stock, costos, fotos, pedidos y configuración quedan en el disco (volumen) del servicio,
+montado en `/data`. Lo que guardas en el panel aparece al tiro en la tienda, y cada pedido confirmado por
+WhatsApp queda registrado con su número.
+
+- **Contraseña:** en Railway → proyecto **jj-detailing** → servicio → **Variables**, crea `ADMIN_PASSWORD`
+  con tu contraseña. Para cambiarla, edita la variable (las sesiones abiertas se cierran).
+- **Respaldo:** el archivo es `/data/tienda.json` (y `tienda.json.bak`, la versión anterior). Las fotos están en `/data/fotos/`.
+- Si `src/config/backend.js` tiene datos de Supabase, se usa Supabase en vez de esto.
+- En el respaldo de GitHub Pages no hay servidor: ahí el panel sigue en modo demostración.
+
 ## Modo demostración
 
-Mientras Supabase no esté conectado, el panel funciona en **modo demostración**: usa tus productos con pedidos y costos de ejemplo, y guarda los cambios solo en tu navegador. Sirve para probarlo; no afecta a la tienda.
+Sin Supabase ni servidor propio (por ejemplo en GitHub Pages), el panel funciona en **modo demostración**: usa tus productos con pedidos y costos de ejemplo, y guarda los cambios solo en tu navegador. Sirve para probarlo; no afecta a la tienda.
 
 ## Conectar Supabase (una sola vez, ~15 minutos)
 

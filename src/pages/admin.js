@@ -1,10 +1,11 @@
 /**
  * Página: panel de administrador (admin.html).
- * Elige la fuente de datos (Supabase o demostración), maneja la sesión
+ * Elige la fuente de datos (Supabase, servidor propio o demostración), maneja la sesión
  * y monta las pestañas. Cada pestaña vuelve a dibujarse cuando cambian los datos.
  */
 import { backendActivo } from "../config/backend.js";
 import { createDemoSource } from "../admin/demoSource.js";
+import { createApiSource } from "../admin/apiSource.js";
 import { mountOrders } from "../admin/views/ordersView.js";
 import { mountProducts } from "../admin/views/productsView.js";
 import { mountSales } from "../admin/views/salesView.js";
@@ -17,11 +18,20 @@ const vista = (v) => (document.body.dataset.vista = v);
 async function iniciar() {
   let source;
   try {
-    source = backendActivo() ? await (await import("../admin/supabaseSource.js")).createSupabaseSource() : createDemoSource();
+    if (backendActivo()) source = await (await import("../admin/supabaseSource.js")).createSupabaseSource();
+    else source = (await createApiSource()) ?? createDemoSource();
   } catch (e) {
     vista("login");
     $("#login-error").textContent = `No se pudo conectar con la base de datos: ${e.message}`;
     return;
+  }
+
+  if (source.modo === "servidor") {
+    // En el servidor propio solo se pide la contraseña.
+    const email = $("#login-email");
+    email.required = false;
+    email.closest(".field").hidden = true;
+    if (!source.configurado) $("#login-error").textContent = "Falta crear la contraseña del panel en Railway (variable ADMIN_PASSWORD).";
   }
 
   // ---------- Estado compartido del panel ----------

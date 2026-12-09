@@ -4,6 +4,7 @@
  *   /*.html de la raíz, /assets/** y /src/**
  * La documentación, pruebas, Supabase y herramientas nunca se exponen.
  * Comprime con gzip/brotli, usa ETag y agrega encabezados de seguridad.
+ * La API (productos, pedidos, panel) y las fotos subidas las atiende api.js.
  */
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -11,6 +12,7 @@ import { extname, join, normalize, sep } from "node:path";
 import { brotliCompressSync, gzipSync, constants } from "node:zlib";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { manejarApi } from "./api.js";
 
 const RAIZ = fileURLToPath(new URL(".", import.meta.url));
 const PUERTO = Number(process.env.PORT) || 8080;
@@ -70,6 +72,7 @@ async function cargar(archivo) {
 }
 
 export const servidor = createServer(async (req, res) => {
+  if (await manejarApi(req, res)) return; // /api/* y /fotos/* (ver api.js)
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD", ...SEGURIDAD }).end();
     return;
