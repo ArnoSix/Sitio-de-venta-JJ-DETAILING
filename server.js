@@ -92,7 +92,7 @@ export const servidor = createServer(async (req, res) => {
     "Content-Type": TIPOS[ext],
     ETag: item.etag,
     // HTML siempre fresco; recursos 1 hora (se revalidan con ETag)
-    "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600",
+    "Cache-Control": [".html", ".js", ".css"].includes(ext) ? "no-cache" : "public, max-age=3600",
     Vary: "Accept-Encoding",
     ...SEGURIDAD,
   };
