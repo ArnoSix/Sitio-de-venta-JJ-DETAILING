@@ -6,6 +6,7 @@
 import { backendActivo } from "../config/backend.js";
 import { createDemoSource } from "../admin/demoSource.js";
 import { createApiSource } from "../admin/apiSource.js";
+import { cambiosDemo, aplicarCambiosDemo, olvidarDemo } from "../admin/migrarDemo.js";
 import { mountOrders } from "../admin/views/ordersView.js";
 import { mountProducts } from "../admin/views/productsView.js";
 import { mountSales } from "../admin/views/salesView.js";
@@ -91,6 +92,24 @@ async function iniciar() {
     }
     mostrarTab();
     vista("panel");
+    if (source.modo !== "demo") await ofrecerCambiosDemo();
+  }
+
+  /** Si en este navegador quedaron cambios del modo demostración, ofrece pasarlos a la tienda. */
+  async function ofrecerCambiosDemo() {
+    const cambios = cambiosDemo();
+    if (!cambios) return;
+    const n = cambios.productos.length;
+    const texto = `Encontramos cambios que hiciste antes en el modo demostración (${n} producto${n === 1 ? "" : "s"}${Object.keys(cambios.config).length ? " y la configuración" : ""}).\n\n¿Quieres pasarlos ahora a la tienda?`;
+    if (!window.confirm(texto)) {
+      if (window.confirm("¿Descartar esos cambios de la demostración? (No se volverá a preguntar)")) olvidarDemo();
+      return;
+    }
+    await ctx.intentar(async () => {
+      const hechos = await aplicarCambiosDemo(source, cambios, ctx.datos.productos, ctx.datos.config);
+      olvidarDemo();
+      toast(`Listo: ${hechos} producto${hechos === 1 ? "" : "s"} actualizado${hechos === 1 ? "" : "s"} en la tienda`);
+    });
   }
 
   // ---------- Sesión ----------

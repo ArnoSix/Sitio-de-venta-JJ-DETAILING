@@ -8,10 +8,10 @@ import { PRODUCTS } from "../data/products.js";
 import { STORE_CONFIG } from "../config/store.config.js";
 import { cambiarEstado } from "../domain/orderStatus.js";
 
-const KEY = "jj-admin-demo:v3"; // v3: pedidos con pago Getnet
+export const KEY = "jj-admin-demo:v3"; // v3: pedidos con pago Getnet
 export const MSG_CON_PEDIDOS = "Este producto aparece en pedidos registrados, así que no se puede eliminar sin perder ese historial. Desmarca \"Visible en la tienda\" para ocultarlo.";
 
-function semilla() {
+export function semilla() {
   const productos = PRODUCTS.map((p, i) => ({ ...p, stock: p.stock + 4, visible: p.visible !== false, orden: i, costo: Math.round((p.precio * 0.65) / 100) * 100 }));
   const byId = Object.fromEntries(productos.map((p) => [p.id, p]));
   const hoy = new Date();
