@@ -61,9 +61,22 @@ El proyecto ya trae `server.js` (servidor sin dependencias) y `railway.json`.
 
 Cada vez que se sube un cambio a `main`, Railway vuelve a publicar solo.
 
-### GitHub Pages (alternativa gratuita, ya activa)
+### GitHub Pages con dominio propio (activo)
 
-La rama `gh-pages` publica el sitio en <https://arnosix.github.io/Sitio-de-venta-JJ-DETAILING/>.
+La rama `gh-pages` publica el sitio en **<https://jjdetailingspa.com>** (archivo `CNAME` en esa rama).
+Dirección de respaldo: <https://arnosix.github.io/Sitio-de-venta-JJ-DETAILING/>.
+
+DNS del dominio (en el proveedor donde se compró):
+
+| Tipo | Nombre | Valor |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | arnosix.github.io |
+
+Luego, en GitHub → Settings → Pages, marcar **Enforce HTTPS** cuando esté disponible.
 
 ## Documentación
 

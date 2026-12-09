@@ -43,7 +43,7 @@ Requisitos: Supabase conectado (ver [ADMINISTRADOR.md](ADMINISTRADOR.md)) y la t
    ```bash
    npx supabase login
    npx supabase link --project-ref TU_PROJECT_REF
-   npx supabase secrets set GETNET_AMBIENTE=pruebas GETNET_LOGIN=... GETNET_SECRET_KEY=... SITIO_URL=https://tu-tienda.cl REVISION_TOKEN=una-clave-larga-al-azar
+   npx supabase secrets set GETNET_AMBIENTE=pruebas GETNET_LOGIN=... GETNET_SECRET_KEY=... SITIO_URL=https://jjdetailingspa.com REVISION_TOKEN=una-clave-larga-al-azar
    ```
    Las credenciales **de prueba** están en <https://www.getnet.cl/developers> (sección API).
 3. **Publica las funciones**:
@@ -79,7 +79,7 @@ y envíalo a **integracionweb@getnet.cl** con el nombre del comercio en el asunt
 |---|---|
 | Motivo | Validación de primer producto Web Checkout |
 | Código de comercio y RUT | Los de tu comercio en Getnet |
-| URL del sitio | La URL pública de la tienda (ej. `https://tu-tienda.cl`) |
+| URL del sitio | `https://jjdetailingspa.com` |
 | Herramienta | **API Web Checkout** |
 | Correo para notificaciones de pagos | Tu correo |
 | **URL de notificación** | `https://TU_PROJECT_REF.supabase.co/functions/v1/getnet-notificacion` |
