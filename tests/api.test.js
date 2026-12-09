@@ -66,6 +66,14 @@ test("editar un producto se guarda en disco y se ve en la tienda", async () => {
   assert.equal(tras.precio, 14500);
 });
 
+test("los productos sin stock no se muestran al cliente", async () => {
+  const p = (await (await admin("productos")).json()).find((x) => x.id === "car-wash-1l");
+  await admin("productos", json("POST", { producto: { ...p, stock: 0 }, esNuevo: false }));
+  assert.ok(!(await (await fetch(`${base}/api/catalogo`)).json()).productos.some((x) => x.id === "car-wash-1l"));
+  await admin("productos", json("POST", { producto: { ...p, stock: 3 }, esNuevo: false }));
+  assert.ok((await (await fetch(`${base}/api/catalogo`)).json()).productos.some((x) => x.id === "car-wash-1l"));
+});
+
 test("crear, ocultar y eliminar productos", async () => {
   const nuevo = { id: "producto-prueba", nombre: "Producto prueba", categoria: "Ceras", precio: 5000, stock: 3, tamano: "", descripcion: "" };
   assert.equal((await admin("productos", json("POST", { producto: nuevo, esNuevo: true }))).status, 200);

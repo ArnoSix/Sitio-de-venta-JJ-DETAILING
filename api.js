@@ -2,7 +2,7 @@
  * API de la tienda (sin dependencias): guarda productos, pedidos, fotos y
  * configuración en un archivo JSON dentro del disco (volumen) de Railway.
  *
- *  Público:  GET  /api/catalogo            productos visibles (sin costos) y configuración
+ *  Público:  GET  /api/catalogo            productos visibles y con stock (sin costos) y configuración
  *            POST /api/pedidos             registra un pedido (precios y stock salen de aquí)
  *  Admin:    /api/admin/*                  requiere sesión (cookie) iniciada con ADMIN_PASSWORD
  *  Fotos:    GET  /fotos/<archivo>         fotos subidas desde el panel
@@ -345,7 +345,8 @@ export async function manejarApi(req, res) {
   try {
     if (ruta === "/api/catalogo" && req.method === "GET") {
       const d = cargarDb();
-      const productos = d.productos.filter((p) => p.visible !== false)
+      // El cliente solo ve productos visibles y con stock (los agotados se ocultan solos).
+      const productos = d.productos.filter((p) => p.visible !== false && p.stock > 0)
         .sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0) || a.nombre.localeCompare(b.nombre)).map(publico);
       responder(res, 200, { productos, config: configTienda(d.config) });
     } else if (ruta === "/api/pedidos" && req.method === "POST") {
