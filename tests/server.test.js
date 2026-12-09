@@ -10,6 +10,8 @@ test("solo expone archivos públicos", () => {
   assert.ok(resolver("/carrito.html"));
   assert.ok(resolver("/assets/css/styles.css"));
   assert.ok(resolver("/src/app.js"));
+  assert.ok(resolver("/admin").endsWith("admin.html"));
+  assert.ok(resolver("/carrito").endsWith("carrito.html"));
   for (const r of ["/supabase/schema.sql", "/docs/GETNET.md", "/package.json", "/server.js", "/.git/config", "/../etc/passwd", "/assets/../server.js", "/%2e%2e/server.js", "/tests/server.test.js", "/.github/workflows/ci.yml"]) {
     assert.equal(resolver(r), null, r);
   }

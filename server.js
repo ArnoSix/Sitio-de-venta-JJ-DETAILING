@@ -42,7 +42,8 @@ export function resolver(urlPath) {
   let p;
   try { p = decodeURIComponent(urlPath.split("?")[0]); } catch { return null; }
   if (p === "/" || p === "") p = "/index.html";
-  const limpio = normalize(p).replace(/^[/\\]+/, "");
+  let limpio = normalize(p).replace(/^[/\\]+/, "");
+  if (PAGINAS.has(`${limpio}.html`)) limpio += ".html"; // /admin → admin.html
   if (limpio.includes("..") || limpio.split(sep).some((s) => s.startsWith("."))) return null;
   const permitido = PAGINAS.has(limpio) || limpio.startsWith(`assets${sep}`) || limpio.startsWith(`src${sep}`);
   if (!permitido || !TIPOS[extname(limpio)]) return null;
